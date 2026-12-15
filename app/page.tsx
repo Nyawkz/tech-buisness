@@ -10,11 +10,11 @@ type Tab = "overview" | "company" | "design" | "research";
 type Employee = { id: number; name: string; role: string; skill: number; salary: number; status: string };
 
 const componentOptions = [
-  { id: "cpu", name: "Процессор", options: [{name:"Базовый 4-ядерный",cost:34},{name:"8-ядерный производительный",cost:78},{name:"Флагманский 12-ядерный",cost:142}] },
-  { id: "screen", name: "Дисплей", options: [{name:"LCD 6.1″",cost:22},{name:"OLED 6.4″",cost:61},{name:"LTPO OLED 6.7″",cost:108}] },
-  { id: "battery", name: "Аккумулятор", options: [{name:"3 800 мА·ч",cost:13},{name:"4 800 мА·ч",cost:19},{name:"5 500 мА·ч",cost:27}] },
-  { id: "camera", name: "Камера", options: [{name:"12 Мп",cost:18},{name:"50 Мп",cost:42},{name:"108 Мп",cost:83}] },
-  { id: "memory", name: "Память", options: [{name:"128 ГБ",cost:12},{name:"256 ГБ",cost:21},{name:"512 ГБ",cost:39}] },
+  { id: "cpu", name: "Процессор", options: [{name:"Intel Pentium II 350 MHz",cost:210},{name:"Intel Pentium III 450 MHz",cost:310},{name:"Intel Pentium III 600 MHz",cost:590}] },
+  { id: "screen", name: "Монитор CRT", options: [{name:"15 дюймов · 1024×768",cost:145},{name:"17 дюймов · 1280×1024",cost:245},{name:"19 дюймов · профессиональный",cost:410}] },
+  { id: "battery", name: "Оперативная память", options: [{name:"32 MB SDRAM",cost:42},{name:"64 MB SDRAM",cost:82},{name:"128 MB SDRAM",cost:175}] },
+  { id: "camera", name: "Накопитель HDD", options: [{name:"4.3 GB IDE",cost:95},{name:"8.4 GB IDE",cost:145},{name:"13 GB IDE",cost:215}] },
+  { id: "memory", name: "Видеокарта", options: [{name:"8 MB SGRAM",cost:95},{name:"16 MB SDRAM",cost:165},{name:"32 MB SDRAM",cost:285}] },
 ];
 const money = (n: number) => "$" + n.toLocaleString("en-US");
 
@@ -27,12 +27,12 @@ export default function Home() {
   const [moneyFlow, setMoneyFlow] = useState(100000);
   const [date, setDate] = useState(new Date(1999,0,1));
   const [premises, setPremises] = useState(0);
-  const [pc, setPc] = useState("Office PC · базовый");
+  const [pc, setPc] = useState("IBM Aptiva · базовый");
   const [newRole, setNewRole] = useState("Инженер-разработчик");
   const [qualityTarget, setQualityTarget] = useState(55);
-  const [designName, setDesignName] = useState("Project One");
+  const [designName, setDesignName] = useState("Домашний ПК");
   const [selected, setSelected] = useState<Record<string, number>>({cpu:1,screen:1,battery:1,camera:1,memory:1});
-  const [price, setPrice] = useState(199);
+  const [price, setPrice] = useState(999);
   const [startedResearch, setStartedResearch] = useState<string[]>([]);
   const [researchProgress, setResearchProgress] = useState<Record<string, number>>({});
   const [notice, setNotice] = useState("");
@@ -120,7 +120,7 @@ export default function Home() {
           <div style={{marginTop:16}}>{employees.length===0?<p className="empty-note">В компании пока нет сотрудников. Вы владелец, единственный участник бизнеса. Наймите первого работника выше.</p>:employees.map(e=><div className="employee-row" key={e.id}><div style={{minWidth:0,flex:1}}><div className="item-title">{e.name}</div><div className="item-sub">{e.role} · {money(e.salary)}/мес.</div><div className="progress"><span style={{width:`${e.skill}%`}}/></div><div className="item-sub">Квалификация: {e.skill}/100 · {e.status}</div></div><button className="secondary-btn" onClick={()=>train(e.id)} disabled={e.skill>=100}><GraduationCap size={13} style={{verticalAlign:"middle"}}/> Тренировать</button></div>)}</div>
         </section>
         <section className="panel"><div className="panel-head"><div><h2 className="panel-title">Оборудование офиса</h2><div className="panel-sub">Модель компьютера для рабочих мест</div></div><Monitor size={17} color="#8be0bd"/></div>
-          <div className="mini-kpi"><span>Текущее помещение</span><b>{premisesList[premises].name}</b></div><div className="mini-kpi"><span>Аренда / месяц</span><b>{money(premisesList[premises].rent)}</b></div><label className="field-label">Компьютер по умолчанию</label><select className="select-input" value={pc} onChange={e=>setPc(e.target.value)}><option>Office PC · базовый</option><option>TechStation 486 · собственная сборка</option><option>WorkPro 200 · производительный</option></select>
+          <div className="mini-kpi"><span>Текущее помещение</span><b>{premisesList[premises].name}</b></div><div className="mini-kpi"><span>Аренда / месяц</span><b>{money(premisesList[premises].rent)}</b></div><label className="field-label">Компьютер по умолчанию</label><select className="select-input" value={pc} onChange={e=>setPc(e.target.value)}><option>IBM Aptiva · базовый</option><option>Самосборный Pentium II</option><option>Рабочая станция Pentium III</option></select>
           <div style={{marginTop:16}} className="mini-kpi"><span>Стоимость при покупке готового ПК</span><b>$1,200</b></div><div className="mini-kpi"><span>Себестоимость собственной сборки</span><b className="positive">$640</b></div><div className="mini-kpi"><span>Выбранная модель</span><b>{pc}</b></div><div className="mini-kpi"><span>Автоматическая комплектация</span><b className="positive">Включена</b></div>
           <div style={{marginTop:18,padding:12,background:"#17251f",borderRadius:8,border:"1px solid #2d5545"}}><div className="item-title positive">Собственные компьютеры</div><div className="item-sub" style={{lineHeight:1.6}}>Если выбранная модель собирается вашей компанией, при установке рабочего места списывается себестоимость компонентов, а не розничная цена ПК.</div></div>
         </section>
@@ -128,7 +128,7 @@ export default function Home() {
         <section className="panel"><h2 className="panel-title">Переезд и расширение</h2><p className="empty-note">Доступность зависит и от свободных денег, и от совокупного оборота компании. Здесь учитывается суммарный объём проведённых компанией денежных операций, а не остаток на счёте.</p>{premisesList.map((p,i)=><div className="employee-row" key={p.name}><div style={{flex:1}}><div className="item-title">{p.name} {i===premises?"· Текущее":""}</div><div className="item-sub">{p.desc}</div><div className="item-sub">Переезд: {money(p.move)} · Порог денежного потока: {money(p.turnover)} · Аренда: {money(p.rent)}/мес.</div></div>{i===premises?<span className="tag">ТЕКУЩЕЕ</span>:<button className="secondary-btn" disabled={i!==premises+1} onClick={()=>movePremises(i)}>Переехать</button>}</div>)}</section><section className="panel"><h2 className="panel-title">Развитие персонала</h2><p className="empty-note">Тренировки повышают квалификацию, но требуют времени и денег. В следующих итерациях добавим специализации, усталость, опыт, производительность и влияние обучения на сроки проектов.</p></section>
       </div>}
       {tab==="design"&&<div className="section-grid design-workspace">
-        <section className="panel"><div className="panel-head"><div><h2 className="panel-title">Новая разработка</h2><div className="panel-sub">Собери устройство из доступных компонентов</div></div><span className="tag">КОНСТРУКТОР</span></div>
+        <section className="panel"><div className="panel-head"><div><h2 className="panel-title">Новая разработка</h2><div className="panel-sub">Сборка персонального компьютера · рынок 1999 года</div></div><span className="tag">КОНСТРУКТОР</span></div>
           <label className="field-label">Название устройства</label><input className="text-input" value={designName} onChange={e=>setDesignName(e.target.value)}/>
           {componentOptions.map(c=><div key={c.id} style={{marginTop:13}}><label className="field-label">{c.name}</label><select className="select-input" value={selected[c.id]} onChange={e=>setSelected(p=>({...p,[c.id]:Number(e.target.value)}))}>{c.options.map((o,i)=><option value={i} key={o.name}>{o.name} — {money(o.cost)}</option>)}</select></div>)}
         </section>
