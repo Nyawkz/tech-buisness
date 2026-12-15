@@ -105,7 +105,7 @@ export default function Home() {
         <section className="panel"><h2 className="panel-title">Финансы и структура</h2><div className="mini-kpi"><span>Денежные средства</span><b>$125,000</b></div><div className="mini-kpi"><span>Фонд оплаты труда / мес.</span><b>{money(employees.reduce((s,e)=>s+e.salary,0))}</b></div><div className="mini-kpi"><span>Офисные места</span><b>{employees.length}</b></div><div className="mini-kpi"><span>Модель ПК</span><b>{pc}</b></div></section>
         <section className="panel"><h2 className="panel-title">Развитие персонала</h2><p className="empty-note">Тренировки повышают квалификацию, но требуют времени и денег. В следующих итерациях добавим специализации, усталость, опыт, производительность и влияние обучения на сроки проектов.</p></section>
       </div>}
-      {tab==="design"&&<div className="section-grid">
+      {tab==="design"&&<div className="section-grid design-workspace">
         <section className="panel"><div className="panel-head"><div><h2 className="panel-title">Новая разработка</h2><div className="panel-sub">Собери устройство из доступных компонентов</div></div><span className="tag">КОНСТРУКТОР</span></div>
           <label className="field-label">Название устройства</label><input className="text-input" value={designName} onChange={e=>setDesignName(e.target.value)}/>
           {componentOptions.map(c=><div key={c.id} style={{marginTop:13}}><label className="field-label">{c.name}</label><select className="select-input" value={selected[c.id]} onChange={e=>setSelected(p=>({...p,[c.id]:Number(e.target.value)}))}>{c.options.map((o,i)=><option value={i} key={o.name}>{o.name} — {money(o.cost)}</option>)}</select></div>)}
