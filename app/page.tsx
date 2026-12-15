@@ -22,9 +22,14 @@ export default function Home() {
   const [company, setCompany] = useState("");
   const [companyInput, setCompanyInput] = useState("");
   const [tab, setTab] = useState<Tab>("overview");
-  const [employees, setEmployees] = useState<Employee[]>([]);\n  const [cash, setCash] = useState(100000);\n  const [moneyFlow, setMoneyFlow] = useState(0);\n  const [date, setDate] = useState(new Date(1999,0,1));\n  const [premises, setPremises] = useState(0);
+  const [employees, setEmployees] = useState<Employee[]>([]);
+  const [cash, setCash] = useState(100000);
+  const [moneyFlow, setMoneyFlow] = useState(0);
+  const [date, setDate] = useState(new Date(1999,0,1));
+  const [premises, setPremises] = useState(0);
   const [pc, setPc] = useState("Office PC · базовый");
-  const [newRole, setNewRole] = useState("Инженер-разработчик");\n  const [qualityTarget, setQualityTarget] = useState(55);
+  const [newRole, setNewRole] = useState("Инженер-разработчик");
+  const [qualityTarget, setQualityTarget] = useState(55);
   const [designName, setDesignName] = useState("Project One");
   const [selected, setSelected] = useState<Record<string, number>>({cpu:1,screen:1,battery:1,camera:1,memory:1});
   const [price, setPrice] = useState(199);
