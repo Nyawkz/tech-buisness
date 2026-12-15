@@ -63,17 +63,17 @@ export default function Home() {
         <button className={`nav-button ${tab==="design"?"active":""}`} onClick={()=>setTab("design")}><Package size={16}/>Дизайн</button>
         <button className={`nav-button ${tab==="research"?"active":""}`} onClick={()=>setTab("research")}><FlaskConical size={16}/>Древо изучения</button>
       </div>
-      <div className="sidebar-bottom"><div style={{display:"flex",alignItems:"center",gap:7,color:"#c4d0dc",marginBottom:5}}><span className="legend-dot"/>Симуляция активна</div>Версия прототипа 0.1.0<br/>Игровой мир · 1995</div>
+      <div className="sidebar-bottom"><div style={{display:"flex",alignItems:"center",gap:7,color:"#c4d0dc",marginBottom:5}}><span className="legend-dot"/>Симуляция активна</div>Версия прототипа 0.1.0<br/>Демо-сценарий · дата не выбрана</div>
     </aside>
     <main className="main">
-      <header className="topbar"><div><div className="eyebrow">Корпоративный центр / {company}</div><h1 className="page-title">{activeTab}</h1></div><div className="top-meta"><div className="pill"><Clock3 size={12} style={{verticalAlign:"middle",marginRight:6}}/>12 марта 1995</div><div className="pill">День 1 · ×1</div><div className="avatar">{company.slice(0,1).toUpperCase()}</div></div></header>
+      <header className="topbar"><div><div className="eyebrow">Корпоративный центр / {company}</div><h1 className="page-title">{activeTab}</h1></div><div className="top-meta"><div className="pill"><Clock3 size={12} style={{verticalAlign:"middle",marginRight:6}}/>Дата старта не выбрана</div><div className="pill">День 1 · ×1</div><div className="avatar">{company.slice(0,1).toUpperCase()}</div></div></header>
       {notice&&<div className="pill" style={{marginBottom:14,borderColor:"#386c59",color:"#a9e8cf"}}>{notice}<button onClick={()=>setNotice("")} style={{marginLeft:12,color:"#a9e8cf",background:"none",border:0}}>×</button></div>}
       {tab==="overview"&&<>
         <div className="stats-grid">
-          <div className="stat-card"><div className="stat-label">Денежные средства</div><div className="stat-value">$125,000</div><div className="stat-foot positive">Стартовый капитал</div></div>
+          <div className="stat-card"><div className="stat-label">Денежные средства</div><div className="stat-value">$125,000</div><div className="stat-foot positive">Демо-значение</div></div>
           <div className="stat-card"><div className="stat-label">Сотрудники</div><div className="stat-value">{employees.length}</div><div className="stat-foot">3 отдела · {employees.length} рабочих мест</div></div>
           <div className="stat-card"><div className="stat-label">Устройства в разработке</div><div className="stat-value">1</div><div className="stat-foot">Project One · концепция</div></div>
-          <div className="stat-card"><div className="stat-label">Рыночная стоимость</div><div className="stat-value">$125K</div><div className="stat-foot">Оценка на старте</div></div>
+          <div className="stat-card"><div className="stat-label">Рыночная стоимость</div><div className="stat-value">$125K</div><div className="stat-foot">Демо-значение</div></div>
         </div>
         <div className="dashboard-grid">
           <section className="panel"><div className="panel-head"><div><h2 className="panel-title">Офис компании</h2><div className="panel-sub">Текущая проекция рабочего пространства</div></div><span className="tag">LIVE OFFICE</span></div>
