@@ -50,6 +50,23 @@ export default function Home() {
     setEmployees(prev=>[...prev,{id:Date.now(),name,role:newRole,skill,salary,status:"Ожидает назначения задачи"}]);
     setNotice(`${name} принят. Зарплата ${money(salary)} в месяц; начисление произойдёт при закрытии месяца.`);
   }
+  function train(employeeId:number) {
+    const employee = employees.find(e => e.id === employeeId);
+    if (!employee || employee.skill >= 100) return;
+    const trainingCost = 250;
+    if (cash < trainingCost) {
+      setNotice(`Недостаточно средств на обучение. Требуется ${money(trainingCost)}, доступно ${money(cash)}.`);
+      return;
+    }
+    const gain = Math.min(5, 100 - employee.skill);
+    setCash(v => v - trainingCost);
+    setDate(d => new Date(d.getFullYear(), d.getMonth(), d.getDate() + 2));
+    setEmployees(prev => prev.map(e => e.id === employeeId
+      ? { ...e, skill: e.skill + gain, status: "Прошёл обучение" }
+      : e
+    ));
+    setNotice(`${employee.name} прошёл двухдневное обучение: квалификация +${gain}, расходы ${money(trainingCost)}.`);
+  }
   const premisesList = [
     {name:"Гараж",rent:150,move:0,turnover:0,capacity:3,desc:"Стартовое помещение. Дёшево, но тесно."},
     {name:"Небольшой офис",rent:1200,move:6500,turnover:150000,capacity:12,desc:"Первое рабочее пространство для растущей команды."},
