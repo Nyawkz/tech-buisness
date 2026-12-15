@@ -9,11 +9,6 @@ import SceneViewport from "./SceneViewport";
 type Tab = "overview" | "company" | "design" | "research";
 type Employee = { id: number; name: string; role: string; skill: number; salary: number; status: string };
 
-const initialEmployees: Employee[] = [
-  { id: 1, name: "Алексей Морозов", role: "Инженер-разработчик", skill: 68, salary: 4200, status: "Разработка прототипа" },
-  { id: 2, name: "Мира Волкова", role: "Промышленный дизайнер", skill: 82, salary: 3900, status: "Свободен" },
-  { id: 3, name: "Даниил Ким", role: "Маркетолог", skill: 57, salary: 3100, status: "Анализ рынка" },
-];
 const componentOptions = [
   { id: "cpu", name: "Процессор", options: [{name:"Базовый 4-ядерный",cost:34},{name:"8-ядерный производительный",cost:78},{name:"Флагманский 12-ядерный",cost:142}] },
   { id: "screen", name: "Дисплей", options: [{name:"LCD 6.1″",cost:22},{name:"OLED 6.4″",cost:61},{name:"LTPO OLED 6.7″",cost:108}] },
@@ -42,15 +37,37 @@ export default function Home() {
   const activeTab = ({overview:"Обзор",company:"Компания",design:"Дизайн",research:"Древо изучения"} as const)[tab];
 
   function hire() {
-    const names = ["Екатерина Орлова","Марк Соколов","Артём Беляев","София Лебедева","Иван Фёдоров","Алина Павлова"];
-    const name = names[(employees.length - initialEmployees.length) % names.length];
-    
-    setEmployees(prev=>[...prev,{id:Date.now(),name,role:newRole,skill:45,salary:roleSalary[newRole] ?? 3000,status:"Знакомится с командой"}]);
-    setNotice("Сотрудник принят. Рабочее место и ПК назначены автоматически.");
+    const names = ["Алексей Морозов","Мира Волкова","Даниил Ким","Екатерина Орлова","Марк Соколов","Артём Беляев","София Лебедева","Иван Фёдоров"];
+    const name = names[employees.length % names.length];
+    const base: Record<string,number> = {"Инженер-разработчик":1250,"Учёный-исследователь":1550,"Маркетолог":1050,"Специалист производства":900};
+    const skill = qualityTarget;
+    const salary = Math.round((base[newRole] ?? 1000) * (0.55 + skill / 100));
+    setEmployees(prev=>[...prev,{id:Date.now(),name,role:newRole,skill,salary,status:"Ожидает назначения задачи"}]);
+    setNotice(`${name} принят. Зарплата ${money(salary)} в месяц; начисление произойдёт при закрытии месяца.`);
   }
-  function train(id:number) {
-    setEmployees(prev=>prev.map(e=>e.id===id?{...e,skill:Math.min(100,e.skill+5)}:e));
-    setNotice("Тренировка завершена: квалификация сотрудника повышена на 5 пунктов. Учтены расходы и время.");
+  const premisesList = [
+    {name:"Гараж",rent:150,move:0,turnover:0,capacity:3,desc:"Стартовое помещение. Дёшево, но тесно."},
+    {name:"Небольшой офис",rent:1200,move:6500,turnover:25000,capacity:12,desc:"Первое рабочее пространство для растущей команды."},
+    {name:"Бизнес-центр",rent:6500,move:35000,turnover:250000,capacity:45,desc:"Отдельные зоны и место для нескольких отделов."},
+    {name:"Вершина бизнес-центра",rent:22000,move:150000,turnover:2000000,capacity:120,desc:"Престижная штаб-квартира крупной компании."}
+  ];
+  function advanceMonth() {
+    const payroll = employees.reduce((s,e)=>s+e.salary,0);
+    const rent = premisesList[premises].rent;
+    const due = payroll + rent;
+    if(cash < due) { setNotice(`Недостаточно денег для закрытия месяца. Требуется ${money(due)}, доступно ${money(cash)}. Есть риск неплатёжеспособности.`); return; }
+    setCash(v=>v-due);
+    setMoneyFlow(v=>v+due);
+    setDate(d=>new Date(d.getFullYear(),d.getMonth()+1,1));
+    setNotice(`Месяц закрыт. Зарплаты: ${money(payroll)}; аренда: ${money(rent)}. Списано ${money(due)}.`);
+  }
+  function movePremises(next:number) {
+    const p=premisesList[next];
+    if(next!==premises+1) return;
+    if(moneyFlow<p.turnover){setNotice(`Переезд пока недоступен: нужен совокупный денежный поток ${money(p.turnover)}. Текущий — ${money(moneyFlow)}.`);return;}
+    if(cash<p.move){setNotice(`Не хватает средств на переезд: требуется ${money(p.move)}.`);return;}
+    setCash(v=>v-p.move);setMoneyFlow(v=>v+p.move);setPremises(next);
+    setNotice(`Компания переехала: ${p.name}. Аренда теперь ${money(p.rent)} в месяц.`);
   }
   function startResearch(id:string) {
     if(!startedResearch.includes(id)){setStartedResearch(p=>[...p,id]);setResearchProgress(p=>({...p,[id]:0}));}
