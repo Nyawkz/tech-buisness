@@ -37,7 +37,7 @@ export default function Home() {
   const [researchProgress, setResearchProgress] = useState<Record<string, number>>({});
   const [notice, setNotice] = useState("");
   const [selectedEmployee, setSelectedEmployee] = useState<number | null>(null);
-  useEffect(() => { if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => undefined); }, []);
+  useEffect(() => { if ("serviceWorker" in navigator) navigator.serviceWorker.register(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/sw.js`, { scope: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/` }).catch(() => undefined); }, []);
   const cost = useMemo(() => componentOptions.reduce((sum,c)=>sum+c.options[selected[c.id] ?? 0].cost,0)+24, [selected]);
   const activeTab = ({overview:"Обзор",company:"Компания",design:"Дизайн",research:"Древо изучения"} as const)[tab];
 
