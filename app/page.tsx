@@ -1,7 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Building2, Cpu, FlaskConical, LayoutDashboard, Monitor, Package, Users, Wallet, TrendingUp, BriefcaseBusiness, Clock3, Sparkles, GraduationCap, Plus, ChevronRight } from "lucide-react";
+
+import ResearchTree from "./ResearchTree";
 
 type Tab = "overview" | "company" | "design" | "research";
 type Employee = { id: number; name: string; role: string; skill: number; salary: number; status: string };
@@ -33,6 +35,7 @@ export default function Home() {
   const [startedResearch, setStartedResearch] = useState<string[]>(["materials"]);
   const [researchProgress, setResearchProgress] = useState<Record<string, number>>({materials:18});
   const [notice, setNotice] = useState("");
+  useEffect(() => { if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => undefined); }, []);
   const cost = useMemo(() => componentOptions.reduce((sum,c)=>sum+c.options[selected[c.id] ?? 0].cost,0)+24, [selected]);
   const activeTab = ({overview:"Обзор",company:"Компания",design:"Дизайн",research:"Древо изучения"} as const)[tab];
 
@@ -113,15 +116,7 @@ export default function Home() {
           <p className="empty-note" style={{marginTop:12}}>Это предварительная калькуляция. Исследования, поставщики, лицензии, брак, логистика и подготовка производства будут влиять на итоговую себестоимость.</p>
         </section>
       </div>}
-      {tab==="research"&&<div className="section-grid">
-        <section className="panel" style={{gridColumn:"1 / -1"}}><div className="panel-head"><div><h2 className="panel-title">Технологическая карта</h2><div className="panel-sub">Исследования открывают инженерные возможности — без универсальных очков исследований</div></div><span className="tag">R&D</span></div>
-          <div className="tree-node active-node" style={{maxWidth:360,margin:"0 auto",textAlign:"center"}}><Cpu size={19} color="#8be0bd"/><div className="item-title" style={{marginTop:7}}>Базовая электроника</div><small>Фундаментальные знания · доступно</small></div><div className="tree-connector"/>
-          <div className="tree-branch">
-            {[{id:"materials",name:"Материалы и корпуса",desc:"Пластики, металлы, защита"},{id:"processors",name:"Микропроцессоры",desc:"Архитектура и вычисления"},{id:"batteries",name:"Аккумуляторы",desc:"Химия, ёмкость, безопасность"}].map(n=><div className={`tree-node ${startedResearch.includes(n.id)?"active-node":""}`} key={n.id}><div className="item-title">{n.name}</div><small>{n.desc}</small><div className="progress"><span style={{width:`${researchProgress[n.id]??0}%`}}/></div><div className="item-sub">{researchProgress[n.id]??0}% изучено</div><button className="secondary-btn" style={{marginTop:10,width:"100%"}} onClick={()=>startResearch(n.id)}>{startedResearch.includes(n.id)?"Продвинуть задачу":"Начать изучение"}</button></div>)}
-          </div>
-          <p className="empty-note" style={{marginTop:18}}>В полной симуляции срок исследования будет зависеть от сложности задачи, квалификации и загрузки учёных, оборудования, эпохи и доступных научных публикаций. Карта показывает связи, но не навязывает линейную последовательность.</p>
-        </section>
-      </div>}
+      {tab==="research"&&<ResearchTree onNotice={setNotice}/>}
     </main>
   </div>;
 }
