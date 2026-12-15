@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Check } from "lucide-react";
+import SceneViewport from "./SceneViewport";
 
 type Sector = { id: string; name: string; color: string; icon: string; description: string };
 type Node = { id: string; title: string; short: string; icon: string; x: number; y: number; parent?: string; detail: string };
@@ -36,7 +37,7 @@ export default function ResearchTree({ onNotice }: { onNotice: (message: string)
   const currentNode = nodes.find(n => n.id === selected);
   const isUnlocked = currentNode ? unlocked.includes(currentNode.id) : false;
   const canResearch = currentNode ? !currentNode.parent || unlocked.includes(currentNode.parent) : false;
-  return <div className="research-layout">
+  return <SceneViewport className="research-viewport"><div className="research-layout">
     <section className="panel research-wheel-panel">
       <div className="panel-head"><div><h2 className="panel-title">Карта технологического развития</h2><div className="panel-sub">Нажми на окрашенный сектор, чтобы выбрать направление</div></div><span className="tag">TECH TREE</span></div>
       <div className="sector-wheel-wrap">
@@ -84,5 +85,5 @@ export default function ResearchTree({ onNotice }: { onNotice: (message: string)
         <div className="graph-legend"><span><i className="legend-circle done" />Изучено</span><span><i className="legend-circle locked" />Не изучено</span><span><i className="legend-line" />Поток разблокировки</span></div>
       </> : <div className="sector-placeholder"><div className="sector-placeholder-icon">{currentSector.icon}</div><h3>{currentSector.name}</h3><p>Сектор создан. Его конкретные технологии, узлы и связи добавим по мере проработки этой системы.</p></div>}
     </section>
-  </div>;
+  </div></SceneViewport>;
 }
