@@ -3,7 +3,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Tech Business — Corporate Simulator",
-  description: "Build a technology company, develop products and reshape the market.",
+  description: "Технологическая бизнес-симуляция: создавай устройства, развивай компанию и изучай технологии.",
+  manifest: "/manifest.json",
+  applicationName: "Tech Business",
+  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Tech Business" },
+  icons: { icon: "/icon.svg", apple: "/icon.svg" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
