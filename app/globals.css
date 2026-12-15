@@ -81,3 +81,7 @@
 .design-workspace .mini-kpi{padding:13px 2px}
 .design-workspace .primary-btn{padding:13px 16px;font-size:12px}
 @media(max-width:650px){.office-panel{left:0;top:108px;padding:12px}.office-panel .office-viewport{height:calc(100vh - 220px)}.office-panel .office-viewport .office-scene{width:1000px;height:620px}.design-workspace{grid-template-columns:1fr}.research-viewport{top:108px}}
+
+.garage-scene{background:linear-gradient(180deg,#313943 0%,#252c33 62%,#75604b 62%,#4c4035 100%)}
+.garage-scene .window{background:repeating-linear-gradient(0deg,#47515a 0 11px,#333c45 12px 15px);border-color:#5a6268;box-shadow:inset 0 0 28px #0008}
+.garage-scene .shelf{background:linear-gradient(180deg,#665440 0 14%,#30383a 14% 100%);border-color:#8a745a}
