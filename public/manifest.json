@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Tech Business — Corporate Simulator",
+  "short_name": "Tech Business",
+  "description": "Технологическая бизнес-симуляция. Создавай устройства, развивай компанию и изучай технологии.",
+  "lang": "ru",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0e13",
+  "theme_color": "#0b0e13",
+  "categories": [
+    "games",
+    "simulation",
+    "strategy"
+  ],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
