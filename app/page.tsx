@@ -24,7 +24,7 @@ export default function Home() {
   const [tab, setTab] = useState<Tab>("overview");
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [cash, setCash] = useState(100000);
-  const [moneyFlow, setMoneyFlow] = useState(0);
+  const [moneyFlow, setMoneyFlow] = useState(100000);
   const [date, setDate] = useState(new Date(1999,0,1));
   const [premises, setPremises] = useState(0);
   const [pc, setPc] = useState("Office PC · базовый");
@@ -52,9 +52,9 @@ export default function Home() {
   }
   const premisesList = [
     {name:"Гараж",rent:150,move:0,turnover:0,capacity:3,desc:"Стартовое помещение. Дёшево, но тесно."},
-    {name:"Небольшой офис",rent:1200,move:6500,turnover:25000,capacity:12,desc:"Первое рабочее пространство для растущей команды."},
-    {name:"Бизнес-центр",rent:6500,move:35000,turnover:250000,capacity:45,desc:"Отдельные зоны и место для нескольких отделов."},
-    {name:"Вершина бизнес-центра",rent:22000,move:150000,turnover:2000000,capacity:120,desc:"Престижная штаб-квартира крупной компании."}
+    {name:"Небольшой офис",rent:1200,move:6500,turnover:150000,capacity:12,desc:"Первое рабочее пространство для растущей команды."},
+    {name:"Бизнес-центр",rent:6500,move:35000,turnover:1500000,capacity:45,desc:"Отдельные зоны и место для нескольких отделов."},
+    {name:"Вершина бизнес-центра",rent:22000,move:150000,turnover:10000000,capacity:120,desc:"Престижная штаб-квартира крупной компании."}
   ];
   function advanceMonth() {
     const payroll = employees.reduce((s,e)=>s+e.salary,0);
@@ -90,7 +90,7 @@ export default function Home() {
         <button className={`nav-button ${tab==="design"?"active":""}`} onClick={()=>setTab("design")}><Package size={16}/>Дизайн</button>
         <button className={`nav-button ${tab==="research"?"active":""}`} onClick={()=>setTab("research")}><FlaskConical size={16}/>Древо изучения</button>
       </div>
-      <div className="sidebar-bottom"><div style={{display:"flex",alignItems:"center",gap:7,color:"#c4d0dc",marginBottom:5}}><span className="legend-dot"/>Симуляция активна</div>Версия прототипа 0.1.0<br/>Демо-сценарий · дата не выбрана</div>
+      <div className="sidebar-bottom"><div style={{display:"flex",alignItems:"center",gap:7,color:"#c4d0dc",marginBottom:5}}><span className="legend-dot"/>Симуляция активна</div>Кампания 1999 · Старт в гараже</div>
     </aside>
     <main className="main">
       <header className="topbar"><div><div className="eyebrow">Корпоративный центр / {company}</div><h1 className="page-title">{activeTab}</h1></div><div className="top-meta"><div className="pill"><Clock3 size={12} style={{verticalAlign:"middle",marginRight:6}}/>{date.toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit",year:"numeric"})}</div><div className="pill">{money(cash)}</div><button className="secondary-btn" onClick={advanceMonth}>Закрыть месяц +1</button><div className="avatar">{company.slice(0,1).toUpperCase()}</div></div></header>
@@ -100,10 +100,10 @@ export default function Home() {
           <div className="stat-card"><div className="stat-label">Денежные средства</div><div className="stat-value">{money(cash)}</div><div className="stat-foot">Доступные денежные средства</div></div>
           <div className="stat-card"><div className="stat-label">Сотрудники</div><div className="stat-value">{employees.length}</div><div className="stat-foot">Найм по решению владельца</div></div>
           <div className="stat-card"><div className="stat-label">Устройства в разработке</div><div className="stat-value">0</div><div className="stat-foot">Активных проектов</div></div>
-          <div className="stat-card"><div className="stat-label">Рыночная стоимость</div><div className="stat-value">{money(moneyFlow)}</div><div className="stat-foot">Денежный поток накопительно</div></div>
+          <div className="stat-card"><div className="stat-label">Денежный поток</div><div className="stat-value">{money(moneyFlow)}</div><div className="stat-foot">Денежный поток накопительно</div></div>
         </div>
         <div className="dashboard-grid">
-          <section className="panel office-panel"><div className="panel-head"><div><h2 className="panel-title">Офис компании</h2><div className="panel-sub">Текущая проекция рабочего пространства</div></div><span className="tag">LIVE OFFICE</span></div>
+          <section className="panel office-panel"><div className="panel-head"><div><h2 className="panel-title">Рабочее пространство</h2><div className="panel-sub">Текущая проекция рабочего пространства</div></div><span className="tag">LIVE OFFICE</span></div>
             <SceneViewport className="office-viewport"><div className="office-scene"><div className="window"/><div className="shelf"/><div className="office-label">{premisesList[premises].name.toUpperCase()}</div>
               {employees.map((e,i)=><button type="button" key={e.id} className={`worker ${selectedEmployee===e.id?"worker-selected":""}`} style={{left:`${22+(i%3)*29}%`,top:`${55+(Math.floor(i/3))*30}%`}} onClick={()=>setSelectedEmployee(selectedEmployee===e.id?null:e.id)} aria-label={`Информация о сотруднике ${e.name}`}><span className="worker-head"/><span className="worker-body" style={{background:["#6c9d8b","#7186b3","#b08a69","#9a83b4"][i%4]}}/><span className="worker-name">{e.name.split(" ")[0]}</span><span className="worker-speech">{e.skill>=80?"Мне нравится сложная задача.":e.skill<60?"Нужно немного времени на обучение.":"Работаю над текущей задачей."}</span></button>)}
               {employees.map((e,i)=><div key={`desk-${e.id}`}><div className="desk" style={{left:`${12+(i%3)*29}%`,top:`${67+(Math.floor(i/3))*30}%`}}/><div className="chair" style={{left:`${16+(i%3)*29}%`,top:`${84+(Math.floor(i/3))*30}%`}}/></div>)}
@@ -124,7 +124,7 @@ export default function Home() {
           <div style={{marginTop:16}} className="mini-kpi"><span>Стоимость при покупке готового ПК</span><b>$1,200</b></div><div className="mini-kpi"><span>Себестоимость собственной сборки</span><b className="positive">$640</b></div><div className="mini-kpi"><span>Выбранная модель</span><b>{pc}</b></div><div className="mini-kpi"><span>Автоматическая комплектация</span><b className="positive">Включена</b></div>
           <div style={{marginTop:18,padding:12,background:"#17251f",borderRadius:8,border:"1px solid #2d5545"}}><div className="item-title positive">Собственные компьютеры</div><div className="item-sub" style={{lineHeight:1.6}}>Если выбранная модель собирается вашей компанией, при установке рабочего места списывается себестоимость компонентов, а не розничная цена ПК.</div></div>
         </section>
-        <section className="panel"><h2 className="panel-title">Финансы и структура</h2><div className="mini-kpi"><span>Денежные средства</span><b>$125,000</b></div><div className="mini-kpi"><span>Фонд оплаты труда / мес.</span><b>{money(employees.reduce((s,e)=>s+e.salary,0))}</b></div><div className="mini-kpi"><span>Аренда / мес.</span><b>{money(premisesList[premises].rent)}</b></div><div className="mini-kpi"><span>Постоянные расходы / мес.</span><b>{money(employees.reduce((s,e)=>s+e.salary,0)+premisesList[premises].rent)}</b></div><div className="mini-kpi"><span>Офисные места</span><b>{employees.length}</b></div><div className="mini-kpi"><span>Модель ПК</span><b>{pc}</b></div></section>
+        <section className="panel"><h2 className="panel-title">Финансы и структура</h2><div className="mini-kpi"><span>Денежные средства</span><b>{money(cash)}</b></div><div className="mini-kpi"><span>Фонд оплаты труда / мес.</span><b>{money(employees.reduce((s,e)=>s+e.salary,0))}</b></div><div className="mini-kpi"><span>Аренда / мес.</span><b>{money(premisesList[premises].rent)}</b></div><div className="mini-kpi"><span>Постоянные расходы / мес.</span><b>{money(employees.reduce((s,e)=>s+e.salary,0)+premisesList[premises].rent)}</b></div><div className="mini-kpi"><span>Офисные места</span><b>{employees.length}</b></div><div className="mini-kpi"><span>Модель ПК</span><b>{pc}</b></div></section>
         <section className="panel"><h2 className="panel-title">Переезд и расширение</h2><p className="empty-note">Доступность зависит и от свободных денег, и от совокупного оборота компании. Здесь учитывается суммарный объём проведённых компанией денежных операций, а не остаток на счёте.</p>{premisesList.map((p,i)=><div className="employee-row" key={p.name}><div style={{flex:1}}><div className="item-title">{p.name} {i===premises?"· Текущее":""}</div><div className="item-sub">{p.desc}</div><div className="item-sub">Переезд: {money(p.move)} · Порог денежного потока: {money(p.turnover)} · Аренда: {money(p.rent)}/мес.</div></div>{i===premises?<span className="tag">ТЕКУЩЕЕ</span>:<button className="secondary-btn" disabled={i!==premises+1} onClick={()=>movePremises(i)}>Переехать</button>}</div>)}</section><section className="panel"><h2 className="panel-title">Развитие персонала</h2><p className="empty-note">Тренировки повышают квалификацию, но требуют времени и денег. В следующих итерациях добавим специализации, усталость, опыт, производительность и влияние обучения на сроки проектов.</p></section>
       </div>}
       {tab==="design"&&<div className="section-grid design-workspace">
