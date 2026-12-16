@@ -414,3 +414,75 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .fold-keypad {width:82px;gap:2px;}
 .fold-keypad .phone-key {height:15px;}
 @media(max-width:650px){.device-pc{transform:scale(.88);transform-origin:center}.device-phone,.device-mp3,.device-fold{transform:scale(.94)}}
+
+/* Actual preview bindings for every configurable part */
+.app-update-banner { display:flex;align-items:center;justify-content:space-between;gap:16px;margin:-12px 0 22px;padding:13px 16px;border:1px solid #547d68;border-radius:12px;background:linear-gradient(100deg,#1b342a,#17232a); }
+.app-update-banner strong,.app-update-banner span { display:block; }
+.app-update-banner strong { color:#b5f0d0;font-size:12px; }
+.app-update-banner span { margin-top:4px;color:#a6b8ae;font-size:10px;line-height:1.45; }
+.app-update-banner .primary-btn { flex:0 0 auto;white-space:nowrap; }
+@media(max-width:650px){.app-update-banner{align-items:flex-start;flex-direction:column}.app-update-banner .primary-btn{width:100%}}
+
+/* CRT diagonal, chassis and internal configuration */
+.product-stage.visual-screen-0 .crt-monitor { width:190px;height:143px; }
+.product-stage.visual-screen-0 .crt-bezel { height:119px;padding:9px 10px 11px; }
+.product-stage.visual-screen-1 .crt-monitor { width:220px;height:157px; }
+.product-stage.visual-screen-2 .crt-monitor { width:252px;height:174px; }
+.product-stage.visual-screen-2 .crt-bezel { height:148px;padding:11px 13px 14px; }
+.product-stage.visual-shell-0 .crt-bezel,.product-stage.visual-shell-0 .pc-tower,.product-stage.visual-shell-0 .pc-keyboard { background:linear-gradient(145deg,#c8c2b5,#77776e 72%,#4c504c);border-color:#77766c; }
+.product-stage.visual-shell-1 .crt-bezel,.product-stage.visual-shell-1 .pc-tower,.product-stage.visual-shell-1 .pc-keyboard { background:linear-gradient(145deg,#e4e8df,#a3ada4 60%,#69756d);border-color:#aab5aa; }
+.product-stage.visual-shell-2 .crt-bezel,.product-stage.visual-shell-2 .pc-tower,.product-stage.visual-shell-2 .pc-keyboard { background:linear-gradient(145deg,#e9edf0,#aebdc4 60%,#667c86);border-color:#c3d1d6; }
+.product-stage.visual-cpu-0 .pc-tower { height:112px;width:57px; }
+.product-stage.visual-cpu-1 .pc-tower { height:128px;width:62px; }
+.product-stage.visual-cpu-2 .pc-tower { height:144px;width:68px; }
+.product-stage.visual-battery-0 .pc-tower i:nth-child(2) { opacity:.45; }
+.product-stage.visual-battery-2 .pc-tower i:nth-child(2) { height:14px;background:repeating-linear-gradient(90deg,#2c3732 0 5px,#9ca99f 6px 7px); }
+.product-stage.visual-camera-0 .pc-tower i:nth-child(3) { width:65%; }
+.product-stage.visual-camera-2 .pc-tower i:nth-child(3) { height:13px;width:100%;border:1px solid #c5d0c8; }
+.product-stage.visual-memory-0 .crt-screen { box-shadow:inset 0 0 0 2px #b5c2b9,inset 0 0 12px #000; }
+.product-stage.visual-memory-2 .crt-screen { box-shadow:inset 0 0 0 4px #b5c2b9,inset 0 0 12px #000,0 0 12px #8be0bd55; }
+.product-stage.visual-keyboard-0 .pc-keyboard { height:29px; }
+.product-stage.visual-keyboard-1 .pc-keyboard { height:34px;border-radius:8px; }
+.product-stage.visual-keyboard-2 .pc-keyboard { height:40px;background:linear-gradient(#303b38,#101a17);border:2px solid #aebdb4; }
+.product-stage.visual-keyboard-2 .pc-key-row { height:6px;background:repeating-linear-gradient(90deg,#b9c9bf 0 7px,#26332d 8px 9px); }
+
+/* MP3: screen size, body material, storage and audio hardware */
+.product-stage.visual-displaySize-0 .mp3-display { width:72%;height:43px; }
+.product-stage.visual-displaySize-1 .mp3-display { width:86%;height:52px; }
+.product-stage.visual-displaySize-2 .mp3-display { width:100%;height:63px; }
+.product-stage.visual-body-0 .mp3-shell { background:linear-gradient(135deg,#d9c9aa,#8d775d 65%,#514638);border-color:#79664e; }
+.product-stage.visual-body-1 .mp3-shell { background:linear-gradient(135deg,#e5e9e3,#77847c 65%,#4c5853);border-color:#9ba69e; }
+.product-stage.visual-body-2 .mp3-shell { background:linear-gradient(135deg,#e4edf0,#91aeb8 60%,#425e68);border-color:#c0d3d9;box-shadow:inset 2px 2px 5px #fff,0 20px 34px #0008,0 0 0 2px #b9d1d8; }
+.product-stage.visual-flash-0 .mp3-shell::after { content:"16 MB"; }
+.product-stage.visual-flash-1 .mp3-shell::after { content:"32 MB"; }
+.product-stage.visual-flash-2 .mp3-shell::after { content:"64 MB"; }
+.product-stage .mp3-shell::after { position:absolute;bottom:9px;right:10px;color:#34433b;font:700 6px Arial,sans-serif; }
+.product-stage.visual-audio-0 .mp3-controls { filter:grayscale(1);opacity:.75; }
+.product-stage.visual-audio-2 .mp3-controls { transform:scale(1.13); }
+
+/* Candybar phone: display diagonal, material, keypad and radio */
+.product-stage.visual-screenSize-0 .phone-screen { width:62px;height:29px; }
+.product-stage.visual-screenSize-1 .phone-screen { width:74px;height:35px; }
+.product-stage.visual-screenSize-2 .phone-screen { width:84px;height:42px; }
+.product-stage.visual-shell-0 .phone-shell { background:linear-gradient(115deg,#c9b99c,#87765d 55%,#504638);border-color:#76664f; }
+.product-stage.visual-shell-1 .phone-shell { background:linear-gradient(115deg,#e4e8df,#a3ada4 55%,#68756d);border-color:#9aa49c; }
+.product-stage.visual-shell-2 .phone-shell { background:linear-gradient(115deg,#e6eef1,#9fb5bd 55%,#536d77);border-color:#c1d2d7;box-shadow:inset 2px 2px 5px #fff,0 18px 32px #0008,0 0 0 2px #b4cbd2; }
+.product-stage.visual-keypad-0 .phone-key { border-radius:9px;background:linear-gradient(#e1dfd4,#a7a08f); }
+.product-stage.visual-keypad-1 .phone-key { border-radius:4px;background:linear-gradient(#d7e4dc,#84988c); }
+.product-stage.visual-keypad-2 .phone-key { border-radius:3px;border:2px solid #66776c;background:linear-gradient(#f2f4ee,#a8b6aa);box-shadow:0 2px 3px #0007,inset 0 1px 1px #fff; }
+.product-stage.visual-radio-0 .phone-shell::after { content:"GSM 900"; }
+.product-stage.visual-radio-1 .phone-shell::after { content:"DUAL BAND"; }
+.product-stage.visual-radio-2 .phone-shell::after { content:"GSM PRO"; }
+.product-stage .phone-shell::after { margin-top:4px;color:#344239;font:700 5px Arial,sans-serif;letter-spacing:.5px; }
+
+/* Clamshell: screen size, shell finish, hinge precision and keypad */
+.product-stage.visual-displaySize-0 .fold-screen { width:72px;height:42px; }
+.product-stage.visual-displaySize-1 .fold-screen { width:82px;height:49px; }
+.product-stage.visual-displaySize-2 .fold-screen { width:94px;height:55px; }
+.product-stage.visual-shell-0 .fold-top,.product-stage.visual-shell-0 .fold-bottom { background:linear-gradient(120deg,#cdbb9c,#88745b);border-color:#77644d; }
+.product-stage.visual-shell-1 .fold-top,.product-stage.visual-shell-1 .fold-bottom { background:linear-gradient(120deg,#e6e9e1,#89958d);border-color:#aeb8b0; }
+.product-stage.visual-shell-2 .fold-top,.product-stage.visual-shell-2 .fold-bottom { background:linear-gradient(120deg,#e6eef1,#9db4bd);border-color:#c3d4d9;box-shadow:inset 1px 1px 4px #fff,0 8px 14px #0005,0 0 0 1px #c5d8de; }
+.product-stage.visual-hinge-0 .fold-hinge { height:6px;background:linear-gradient(#aaa,#666); }
+.product-stage.visual-hinge-1 .fold-hinge { height:9px;background:linear-gradient(#e0e5df,#718078,#bdc8bf); }
+.product-stage.visual-hinge-2 .fold-hinge { height:12px;background:linear-gradient(#f1f5f2,#536d63,#d4e0d9);box-shadow:0 3px 8px #0009,0 0 0 1px #d5e4dc; }
+.product-stage.visual-shell-2 .phone-key { background:linear-gradient(#edf2f2,#9fb5ba); }
