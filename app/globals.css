@@ -362,3 +362,55 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .product-stage.visual-hinge-2 .product-render { border-radius:18px 18px 12px 12px; box-shadow:0 26px 48px #0009,inset 0 2px 3px #fff9,0 0 0 3px #c7d7d0aa; }
 
 .product-pc .product-detail { width:68%; height:12px; margin-top:8px; border-radius:3px; }
+
+
+/* Era-aware hardware silhouettes and display test chart */
+.screen-test { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); width:100%;height:100%; overflow:hidden; }
+.screen-test span { display:flex;align-items:center;justify-content:center; min-width:0; color:#111; font:700 clamp(4px,.48vw,7px)/1 Arial,sans-serif; letter-spacing:0; text-shadow:none; border:1px solid #0002; }
+.color-test span:nth-child(1){background:#f00000}.color-test span:nth-child(2){background:#00d52b}.color-test span:nth-child(3){background:#064dff}.color-test span:nth-child(4){background:#fff}.color-test span:nth-child(5){background:#ffe600}.color-test span:nth-child(6){background:#00e5e5}.color-test span:nth-child(7){background:#ed00db}.color-test span:nth-child(8){background:#080808;color:#fff}
+.mono-test { filter:grayscale(1); }
+.mono-test span { color:#111!important; text-shadow:none!important; }
+.device-pc { position:relative;display:flex;align-items:flex-end;justify-content:center;gap:15px;width:min(470px,90%);height:205px;padding-bottom:34px; }
+.crt-monitor { position:relative;z-index:2;width:220px;height:157px;display:flex;flex-direction:column;align-items:center; }
+.crt-bezel { width:100%;height:132px;padding:10px 12px 13px;border:2px solid #d5d9d3;border-radius:13px 13px 10px 10px;background:linear-gradient(145deg,#f1f1e9,#9ba39d 70%,#747f79);box-shadow:inset 2px 2px 5px #fff,0 13px 22px #0008; }
+.crt-screen { width:100%;height:100%;padding:5px;border:5px solid #222b2b;border-radius:18px 18px 12px 12px;background:#111;box-shadow:inset 0 0 12px #000;overflow:hidden; }
+.crt-screen .screen-test { border-radius:5px; }
+.monitor-neck { width:42px;height:13px;background:linear-gradient(90deg,#737d77,#d7dcd4,#78837c); }
+.monitor-foot { width:82px;height:8px;border-radius:50%;background:linear-gradient(#e1e4dc,#7d8981);box-shadow:0 4px 5px #0007; }
+.pc-tower { display:flex;flex-direction:column;justify-content:flex-end;gap:9px;width:62px;height:128px;padding:12px 9px;border:2px solid #b9c1ba;border-radius:7px;background:linear-gradient(110deg,#e1e4dc,#8d9891);box-shadow:inset 2px 2px 4px #fff,0 12px 20px #0007; }
+.pc-tower i { display:block;height:7px;border-radius:2px;background:#303a38;box-shadow:inset 0 1px 2px #000; }
+.pc-tower i:first-child { height:24px;border:1px solid #64716b;background:linear-gradient(#39433e 0 45%,#202825 46%); }
+.pc-keyboard { position:absolute;bottom:9px;left:50%;transform:translateX(-50%);width:188px;height:34px;padding:5px 7px;border:1px solid #89958d;border-radius:5px;background:linear-gradient(#e5e8df,#aab4aa);box-shadow:0 5px 9px #0007; }
+.pc-key-row {height:5px;margin-bottom:3px;border-radius:2px;background:repeating-linear-gradient(90deg,#58635d 0 7px,#d4dbd2 8px 9px); }
+.pc-mouse {position:absolute;bottom:12px;right:9px;width:17px;height:25px;border:1px solid #9ca69e;border-radius:55% 55% 48% 48%;background:linear-gradient(90deg,#aeb8af,#edf0e9); }
+.device-mp3 {display:flex;align-items:center;justify-content:center;width:100%;height:205px;}
+.mp3-shell {position:relative;width:104px;height:166px;padding:13px 10px;border:2px solid #9ba69e;border-radius:18px;background:linear-gradient(135deg,#e4e9e3,#77847c 65%,#4c5853);box-shadow:inset 2px 2px 5px #fff,0 20px 34px #0008;display:flex;align-items:center;flex-direction:column;}
+.mp3-display {width:100%;height:52px;padding:4px;border:4px solid #414d47;border-radius:4px;background:#c4c9bd;box-shadow:inset 0 0 7px #0007;}
+.mp3-brand {margin-top:5px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#35433c;font:700 6px Arial,sans-serif;}
+.mp3-controls {display:grid;grid-template-columns:repeat(3,18px);grid-template-rows:18px 18px;gap:5px;margin-top:12px;}
+.mp3-controls i,.mp3-controls b {display:block;border:1px solid #53615a;border-radius:50%;background:linear-gradient(#f2f3ed,#8d9a91);box-shadow:0 2px 3px #0007;}
+.mp3-controls b {grid-column:2;grid-row:2;}
+.device-phone {display:flex;align-items:center;justify-content:center;width:100%;height:205px;}
+.phone-shell {position:relative;width:104px;height:183px;padding:9px 10px;border:2px solid #9aa49c;border-radius:19px;background:linear-gradient(115deg,#e4e8df,#a3ada4 55%,#68756d);box-shadow:inset 2px 2px 5px #fff,0 18px 32px #0008;display:flex;align-items:center;flex-direction:column;}
+.phone-earpiece {width:25px;height:3px;margin:0 0 6px;border-radius:5px;background:#34403a;box-shadow:0 1px 1px #fff;}
+.phone-screen {width:74px;height:35px;padding:3px;border:4px solid #39443e;border-radius:3px;background:#c3c9bd;box-shadow:inset 0 0 6px #0008;}
+.phone-nav,.fold-nav {display:flex;align-items:center;justify-content:space-between;width:68px;height:13px;margin:4px 0;}
+.phone-nav i,.fold-nav i {width:13px;height:6px;border-radius:5px;background:linear-gradient(#e9ece5,#76847a);border:1px solid #6c786f;}
+.phone-nav b,.fold-nav b {width:17px;height:10px;border-radius:4px;background:linear-gradient(#e5e9e1,#7b887e);border:1px solid #657269;}
+.phone-keypad,.fold-keypad {display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:72px;}
+.phone-key {height:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #68756c;border-radius:5px;background:linear-gradient(#f2f3ed,#9ba69c);box-shadow:0 1px 2px #0005;color:#28352e;}
+.phone-key b {font:700 7px Arial,sans-serif;line-height:8px;}
+.phone-key small {font:4px Arial,sans-serif;line-height:5px;letter-spacing:.2px;}
+.phone-mic {width:9px;height:2px;margin-top:5px;border-radius:3px;background:#56635a;}
+.device-fold {display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:205px;perspective:700px;transform:rotate(-5deg);}
+.fold-top,.fold-bottom {position:relative;width:112px;height:83px;padding:8px 10px;border:2px solid #aeb8b0;background:linear-gradient(120deg,#e6e9e1,#89958d);box-shadow:inset 1px 1px 4px #fff,0 8px 14px #0005;display:flex;align-items:center;flex-direction:column;}
+.fold-top {border-radius:13px 13px 5px 5px;transform:rotateX(-8deg);transform-origin:bottom center;}
+.fold-bottom {height:91px;border-radius:5px 5px 13px 13px;transform:rotateX(5deg);transform-origin:top center;}
+.fold-screen {width:82px;height:49px;padding:4px;border:5px solid #39443e;border-radius:4px;background:#c3c9bd;box-shadow:inset 0 0 6px #0008;}
+.fold-speaker {width:26px;height:3px;margin-bottom:4px;border-radius:5px;background:#354039;}
+.fold-camera {position:absolute;right:10px;top:10px;width:5px;height:5px;border-radius:50%;background:#29352f;box-shadow:0 0 0 2px #c5cec5;}
+.fold-hinge {z-index:2;width:116px;height:9px;border:1px solid #5b6860;border-radius:4px;background:linear-gradient(#d5dcd3,#66746b,#aab4aa);box-shadow:0 3px 6px #0008;}
+.fold-nav {margin:0 0 3px;height:12px;}
+.fold-keypad {width:82px;gap:2px;}
+.fold-keypad .phone-key {height:15px;}
+@media(max-width:650px){.device-pc{transform:scale(.88);transform-origin:center}.device-phone,.device-mp3,.device-fold{transform:scale(.94)}}
