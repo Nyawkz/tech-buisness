@@ -37,7 +37,39 @@ export default function Home() {
   const [researchProgress, setResearchProgress] = useState<Record<string, number>>({});
   const [notice, setNotice] = useState("");
   const [selectedEmployee, setSelectedEmployee] = useState<number | null>(null);
-  useEffect(() => { if ("serviceWorker" in navigator) navigator.serviceWorker.register(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/sw.js`, { scope: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/` }).catch(() => undefined); }, []);
+  const [updateAvailable, setUpdateAvailable] = useState(false);
+  const [applyUpdateRequested, setApplyUpdateRequested] = useState(false);
+  useEffect(() => {
+    if (!("serviceWorker" in navigator)) return;
+    let mounted = true;
+    const onMessage = (event: MessageEvent) => {
+      if (event.data?.type === "APP_UPDATE_AVAILABLE" && mounted) setUpdateAvailable(true);
+    };
+    const onControllerChange = () => {
+      if (applyUpdateRequested) window.location.reload();
+    };
+    navigator.serviceWorker.addEventListener("message", onMessage);
+    navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
+    navigator.serviceWorker.register(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/sw.js`, {
+      scope: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/`,
+    }).then((registration) => {
+      const worker = registration.active ?? registration.waiting ?? registration.installing;
+      worker?.postMessage({ type: "CHECK_FOR_UPDATE" });
+      window.addEventListener("online", () => worker?.postMessage({ type: "CHECK_FOR_UPDATE" }));
+    }).catch(() => undefined);
+    return () => {
+      mounted = false;
+      navigator.serviceWorker.removeEventListener("message", onMessage);
+      navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
+    };
+  }, [applyUpdateRequested]);
+  function applyAvailableUpdate() {
+    setApplyUpdateRequested(true);
+    navigator.serviceWorker?.getRegistration().then((registration) => {
+      if (registration?.waiting) registration.waiting.postMessage({ type: "SKIP_WAITING" });
+      else registration?.update();
+    });
+  }
   const cost = useMemo(() => componentOptions.reduce((sum,c)=>sum+c.options[selected[c.id] ?? 0].cost,0)+24, [selected]);
   const activeTab = ({overview:"Обзор",company:"Компания",design:"Дизайн",research:"Древо изучения"} as const)[tab];
 
@@ -111,7 +143,8 @@ export default function Home() {
     </aside>
     <main className="main">
       <header className="topbar"><div><div className="eyebrow">Корпоративный центр / {company}</div><h1 className="page-title">{activeTab}</h1></div><div className="top-meta"><div className="pill"><Clock3 size={12} style={{verticalAlign:"middle",marginRight:6}}/>{date.toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit",year:"numeric"})}</div><div className="pill">{money(cash)}</div><button className="secondary-btn" onClick={advanceMonth}>Закрыть месяц +1</button><div className="avatar">{company.slice(0,1).toUpperCase()}</div></div></header>
-      {notice&&<div className="pill" style={{marginBottom:14,borderColor:"#386c59",color:"#a9e8cf"}}>{notice}<button onClick={()=>setNotice("")} style={{marginLeft:12,color:"#a9e8cf",background:"none",border:0}}>×</button></div>}
+      {updateAvailable && <div className="update-banner" role="status"><div><strong>Доступна новая версия</strong><span>Обновление готово. Прогресс игры сохранится в текущей сессии.</span></div><button className="primary-btn" onClick={applyAvailableUpdate}>Обновить</button></div>}
+      {notice&&<div className="pill" style={{marginBottom:14,borderColor:"#386c59",color:"#a9e8cf"}} role="status">{notice}<button aria-label="Закрыть уведомление" onClick={()=>setNotice("")} style={{marginLeft:12,color:"#a9e8cf",background:"none",border:0}}>×</button></div>}
       {tab==="overview"&&<>
         <div className="stats-grid">
           <div className="stat-card"><div className="stat-label">Денежные средства</div><div className="stat-value">{money(cash)}</div><div className="stat-foot">Доступные денежные средства</div></div>
