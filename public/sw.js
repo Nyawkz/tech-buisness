@@ -1,4 +1,4 @@
-const CACHE_NAME = "tech-business-shell-v3";
+const CACHE_NAME = "tech-business-shell-v4";
 const META_CACHE = "tech-business-meta";
 const CURRENT_VERSION_KEY = new URL("__app_version__", self.registration.scope).href;
 const PENDING_VERSION_KEY = new URL("__pending_app_version__", self.registration.scope).href;
