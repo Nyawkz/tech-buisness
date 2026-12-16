@@ -44,6 +44,7 @@ export default function Home() {
     let mounted = true;
     const onMessage = (event: MessageEvent) => {
       if (event.data?.type === "APP_UPDATE_AVAILABLE" && mounted) setUpdateAvailable(true);
+      if (event.data?.type === "APP_UPDATE_APPLIED" && applyUpdateRequested) window.location.reload();
     };
     const onControllerChange = () => {
       if (applyUpdateRequested) window.location.reload();
@@ -70,7 +71,8 @@ export default function Home() {
     setApplyUpdateRequested(true);
     navigator.serviceWorker?.getRegistration().then((registration) => {
       if (registration?.waiting) registration.waiting.postMessage({ type: "SKIP_WAITING" });
-      else registration?.update();
+      else if (navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({ type: "APPLY_UPDATE" });
+      else window.location.reload();
     });
   }
   const cost = useMemo(() => componentOptions.reduce((sum,c)=>sum+c.options[selected[c.id] ?? 0].cost,0)+24, [selected]);
