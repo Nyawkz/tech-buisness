@@ -92,21 +92,29 @@ export default function Home() {
     let mounted = true;
     const onMessage = (event: MessageEvent) => {
       if (event.data?.type === "APP_UPDATE_AVAILABLE" && mounted) setUpdateAvailable(true);
-      if (event.data?.type === "APP_UPDATE_APPLIED") window.location.reload();
     };
     const onControllerChange = () => {
       if (applyUpdateRequested) window.location.reload();
     };
-    const onOnline = () => navigator.serviceWorker.controller?.postMessage({ type: "CHECK_FOR_UPDATE" });
+    const onOnline = () => {
+      navigator.serviceWorker.controller?.postMessage({ type: "CHECK_FOR_UPDATE" });
+      navigator.serviceWorker.getRegistration().then(registration => registration?.update().catch(() => undefined));
+    };
     navigator.serviceWorker.addEventListener("message", onMessage);
     navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
     window.addEventListener("online", onOnline);
     navigator.serviceWorker.register(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/sw.js`, {
       scope: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/`,
     }).then((registration) => {
-      const worker = registration.active ?? registration.waiting ?? registration.installing;
-      worker?.postMessage({ type: "CHECK_FOR_UPDATE" });
-
+      registration.active?.postMessage({ type: "CHECK_FOR_UPDATE" });
+      registration.update().catch(() => undefined);
+      if (registration.waiting) setUpdateAvailable(true);
+      registration.addEventListener("updatefound", () => {
+        const installing = registration.installing;
+        installing?.addEventListener("statechange", () => {
+          if (installing.state === "installed" && navigator.serviceWorker.controller && mounted) setUpdateAvailable(true);
+        });
+      });
     }).catch(() => undefined);
     return () => {
       mounted = false;
@@ -117,10 +125,29 @@ export default function Home() {
   }, [applyUpdateRequested]);
   function applyAvailableUpdate() {
     setApplyUpdateRequested(true);
-    navigator.serviceWorker?.getRegistration().then((registration) => {
-      if (registration?.waiting) registration.waiting.postMessage({ type: "SKIP_WAITING" });
-      else if (navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({ type: "APPLY_UPDATE" });
-      else window.location.reload();
+    navigator.serviceWorker?.getRegistration().then(async (registration) => {
+      if (!registration) return;
+      const activateWaiting = () => {
+        if (registration.waiting) {
+          registration.waiting.postMessage({ type: "SKIP_WAITING" });
+          return true;
+        }
+        const installing = registration.installing;
+        if (installing) {
+          installing.addEventListener("statechange", () => {
+            if (installing.state === "installed") registration.waiting?.postMessage({ type: "SKIP_WAITING" });
+          });
+          return true;
+        }
+        return false;
+      };
+      if (!activateWaiting()) {
+        await registration.update().catch(() => undefined);
+        if (!activateWaiting()) {
+          setApplyUpdateRequested(false);
+          setNotice("Обновление ещё загружается. Попробуй нажать «Обновить» через несколько секунд.");
+        }
+      }
     });
   }
   const activeComponents = productComponents[activeDevice];
@@ -191,7 +218,7 @@ export default function Home() {
     else setResearchProgress(p=>({...p,[id]:Math.min(100,(p[id]??0)+10)}));
     setNotice(startedResearch.includes(id)?"Исследование продвинулось на 10%.":"Исследование добавлено в план.");
   }
-  if(!company) return <main className="onboard"><div className="onboard-card">{updateAvailable && <div className="update-banner onboarding-update" role="status"><div><strong>Доступна новая версия</strong><span>Обновление готово. Приложение перезапустится после установки.</span></div><button className="primary-btn" onClick={applyAvailableUpdate}>Обновить</button></div>}<div className="onboard-mark">T</div><div className="eyebrow">TECH BUSINESS SIMULATOR</div><h1>Построй свою<br/>технологическую империю.</h1><p>Начни с малого. Создавай устройства, собирай команду, изучай технологии и меняй рынок. История компании начинается с её имени.</p><label className="field-label" htmlFor="company">Название компании</label><input id="company" className="text-input" placeholder="Например, Nova Technologies" value={companyInput} onChange={e=>setCompanyInput(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&companyInput.trim())setCompany(companyInput.trim())}}/><button className="primary-btn" onClick={()=>companyInput.trim()&&setCompany(companyInput.trim())}>Создать компанию <ChevronRight size={15} style={{verticalAlign:"middle",marginLeft:5}}/></button><div className="muted" style={{fontSize:10,marginTop:16}}>01.01.1999 · Стартовый капитал $100,000 · Гараж · Без сотрудников</div></div></main>;
+  if(!company) return <main className="onboard"><div className="onboard-card"><div className="onboard-mark">T</div><div className="eyebrow">TECH BUSINESS SIMULATOR</div><h1>Построй свою<br/>технологическую империю.</h1><p>Начни с малого. Создавай устройства, собирай команду, изучай технологии и меняй рынок. История компании начинается с её имени.</p><label className="field-label" htmlFor="company">Название компании</label><input id="company" className="text-input" placeholder="Например, Nova Technologies" value={companyInput} onChange={e=>setCompanyInput(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&companyInput.trim())setCompany(companyInput.trim())}}/><button className="primary-btn" onClick={()=>companyInput.trim()&&setCompany(companyInput.trim())}>Создать компанию <ChevronRight size={15} style={{verticalAlign:"middle",marginLeft:5}}/></button><div className="muted" style={{fontSize:10,marginTop:16}}>01.01.1999 · Стартовый капитал $100,000 · Гараж · Без сотрудников</div></div></main>;
 
   return <div className="app-shell">
     <aside className="sidebar">
@@ -206,6 +233,7 @@ export default function Home() {
     </aside>
     <main className="main">
       <header className="topbar"><div><div className="eyebrow">Корпоративный центр / {company}</div><h1 className="page-title">{activeTab}</h1></div><div className="top-meta"><div className="pill"><Clock3 size={12} style={{verticalAlign:"middle",marginRight:6}}/>{date.toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit",year:"numeric"})}</div><div className="pill">{money(cash)}</div><button className="secondary-btn" onClick={advanceMonth}>Закрыть месяц +1</button><div className="avatar">{company.slice(0,1).toUpperCase()}</div></div></header>
+      {updateAvailable && <div className="update-banner app-update-banner" role="status"><div><strong>Доступно обновление</strong><span>Игра не обновится, пока ты сам не нажмёшь кнопку. Текущая сессия останется без изменений.</span></div><button className="primary-btn" onClick={applyAvailableUpdate}>Установить обновление</button></div>}
       {notice&&<div className="pill" style={{marginBottom:14,borderColor:"#386c59",color:"#a9e8cf"}} role="status">{notice}<button aria-label="Закрыть уведомление" onClick={()=>setNotice("")} style={{marginLeft:12,color:"#a9e8cf",background:"none",border:0}}>×</button></div>}
       {tab==="overview"&&<>
         <div className="stats-grid">
