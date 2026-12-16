@@ -245,7 +245,20 @@ export default function Home() {
         <div className="studio-grid">
           <section className="studio-preview panel">
             <div className="panel-head"><div><h2 className="panel-title">Визуальный прототип</h2><div className="panel-sub">Предпросмотр меняется вместе с конфигурацией</div></div><span className="tag">{deviceCatalog.find(d=>d.id===activeDevice)?.era} · CONCEPT</span></div>
-            <div className={`product-stage product-${activeDevice} ${visualClasses}`}><div className="stage-glow"/><div className="product-render"><div className="product-highlight"/><div className="product-screen"><span>{company.toUpperCase()}</span><i/></div><div className="product-detail"/></div><div className="stage-caption"><span>CONCEPT SERIES 01</span><b>{designName || "Без названия"}</b></div></div>
+            <div className={`product-stage product-${activeDevice} ${visualClasses}`}>
+              <div className="stage-glow"/>
+              {activeDevice === "pc" ? <div className="device-pc">
+                <div className="crt-monitor"><div className="crt-bezel"><div className="crt-screen"><div className="screen-test color-test"><span>RED</span><span>GREEN</span><span>BLUE</span><span>WHITE</span><span>YELLOW</span><span>CYAN</span><span>MAGENTA</span><span>BLACK</span></div></div></div><div className="monitor-neck"/><div className="monitor-foot"/></div>
+                <div className="pc-tower"><i/><i/><i/></div><div className="pc-keyboard"><div className="pc-key-row"/><div className="pc-key-row"/><div className="pc-key-row"/></div><div className="pc-mouse"/>
+              </div> : activeDevice === "mp3" ? <div className="device-mp3">
+                <div className="mp3-shell"><div className="mp3-display"><div className={`screen-test ${(selected["mp3-display"] ?? 0) === 2 ? "color-test" : "mono-test"}`}><span>RED</span><span>GREEN</span><span>BLUE</span><span>WHITE</span><span>YELLOW</span><span>CYAN</span><span>MAGENTA</span><span>BLACK</span></div></div><div className="mp3-brand">{company}</div><div className="mp3-controls"><i/><i/><i/><i/><b/></div></div>
+              </div> : activeDevice === "feature" ? <div className="device-phone">
+                <div className="phone-shell"><div className="phone-earpiece"/><div className="phone-screen"><div className={`screen-test ${(selected["feature-screen"] ?? 0) === 2 ? "color-test" : "mono-test"}`}><span>RED</span><span>GREEN</span><span>BLUE</span><span>WHITE</span><span>YELLOW</span><span>CYAN</span><span>MAGENTA</span><span>BLACK</span></div></div><div className="phone-nav"><i/><b/><i/></div><div className="phone-keypad">{Array.from({length:12},(_,i)=><div className="phone-key" key={i}><b>{["1","2","3","4","5","6","7","8","9","*","0","#"][i]}</b><small>{["","ABC","DEF","GHI","JKL","MNO","PQRS","TUV","WXYZ","","+",""][i]}</small></div>)}</div><div className="phone-mic"/></div>
+              </div> : <div className="device-fold">
+                <div className="fold-top"><div className="fold-speaker"/><div className="fold-screen"><div className={`screen-test ${(selected["fold-display"] ?? 0) === 2 ? "color-test" : "mono-test"}`}><span>RED</span><span>GREEN</span><span>BLUE</span><span>WHITE</span><span>YELLOW</span><span>CYAN</span><span>MAGENTA</span><span>BLACK</span></div></div><div className="fold-camera"/></div><div className="fold-hinge"/><div className="fold-bottom"><div className="fold-nav"><i/><b/><i/></div><div className="fold-keypad">{Array.from({length:12},(_,i)=><div className="phone-key" key={i}><b>{["1","2","3","4","5","6","7","8","9","*","0","#"][i]}</b><small>{["","ABC","DEF","GHI","JKL","MNO","PQRS","TUV","WXYZ","","+",""][i]}</small></div>)}</div></div>
+              </div>}
+              <div className="stage-caption"><span>CONCEPT SERIES 01</span><b>{designName || "Без названия"}</b></div>
+            </div>
             <label className="field-label">Название устройства</label><input className="text-input" value={designName} onChange={e=>setDesignName(e.target.value)} maxLength={36}/>
             <div className="preview-specs"><div><span>Класс</span><b>{deviceCatalog.find(d=>d.id===activeDevice)?.title}</b></div><div><span>Компонентов</span><b>{activeComponents.length}</b></div><div><span>Поколение</span><b>1999</b></div></div>
           </section>
