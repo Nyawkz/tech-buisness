@@ -15,7 +15,10 @@ export default function SceneViewport({ children, className = "", initialScale =
   const center = (a: Point, b: Point): Point => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 
   function pointerDown(e: React.PointerEvent<HTMLDivElement>) {
-    e.currentTarget.setPointerCapture(e.pointerId);
+    // Захватываем указатель на исходном элементе, а не на внешнем viewport.
+    // Иначе click может быть перенаправлен на контейнер и вложенные кнопки не сработают.
+    const target = e.target as Element & { setPointerCapture?: (pointerId: number) => void };
+    target.setPointerCapture?.(e.pointerId);
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pointers.current.size === 3) {
       reset();
