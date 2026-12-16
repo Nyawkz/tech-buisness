@@ -360,3 +360,5 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .product-stage.visual-hinge-0 .product-render { border-radius:12px 12px 8px 8px; }
 .product-stage.visual-hinge-1 .product-render { border-radius:15px 15px 10px 10px; box-shadow:0 26px 48px #0009,inset 0 2px 3px #fff9,0 0 0 2px #9fb6aa55; }
 .product-stage.visual-hinge-2 .product-render { border-radius:18px 18px 12px 12px; box-shadow:0 26px 48px #0009,inset 0 2px 3px #fff9,0 0 0 3px #c7d7d0aa; }
+
+.product-pc .product-detail { width:68%; height:12px; margin-top:8px; border-radius:3px; }
