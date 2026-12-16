@@ -332,3 +332,31 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   .design-studio,.product-stage:before,.stage-glow,.product-render,.product-screen i,.component-row,.hiring-orbit span,.interview-overlay,.interview-card {animation:none!important}
   .device-tab,.interview-answer,.interview-progress span {transition:none!important}
 }
+
+
+/* Configuration-driven product rendering */
+.onboarding-update { margin:0 0 18px; text-align:left; }
+.product-stage .product-render { transition:background .42s ease,border-color .42s ease,box-shadow .42s ease,transform .42s ease; }
+.product-stage .product-screen { transition:background .38s ease,border-radius .38s ease,border-width .38s ease,box-shadow .38s ease,width .38s ease,height .38s ease; }
+.product-stage .product-detail { transition:all .38s ease,background .38s ease; }
+.product-stage.visual-shell-0 .product-render,
+.product-stage.visual-body-0 .product-render { background:linear-gradient(145deg,#d9dfd9,#8b9690 48%,#39443f); }
+.product-stage.visual-shell-1 .product-render,
+.product-stage.visual-body-1 .product-render { background:linear-gradient(145deg,#e1e8e2,#9aada3 48%,#53665d); }
+.product-stage.visual-shell-2 .product-render,
+.product-stage.visual-body-2 .product-render { background:linear-gradient(145deg,#f1f3ef,#aebbb7 42%,#596a6d); border-color:#d6e5e3; box-shadow:0 28px 52px #000a,inset 0 2px 5px #fff; }
+.product-stage.visual-screen-0 .product-screen,
+.product-stage.visual-display-0 .product-screen { background:repeating-linear-gradient(0deg,#172b2d 0 3px,#0b1719 4px 6px); border-radius:3px; box-shadow:inset 0 0 12px #65d8ae18; }
+.product-stage.visual-screen-1 .product-screen,
+.product-stage.visual-display-1 .product-screen { background:linear-gradient(145deg,#1d3537,#0b171b); border-radius:5px; box-shadow:inset 0 0 18px #65d8ae33,0 2px 4px #fff5; }
+.product-stage.visual-screen-2 .product-screen,
+.product-stage.visual-display-2 .product-screen { background:linear-gradient(145deg,#25494a,#102326); border:3px solid #718c83; border-radius:8px; box-shadow:inset 0 0 24px #70e7c455,0 0 12px #70e7c422; }
+.product-stage.visual-keypad-0 .product-detail { background:repeating-linear-gradient(90deg,#d9e1dc 0 12px,#9caea6 13px 14px); border-radius:7px; }
+.product-stage.visual-keypad-1 .product-detail { background:repeating-linear-gradient(90deg,#b9c9c1 0 10px,#657b71 11px 12px); border:1px solid #dce8e1; border-radius:4px; }
+.product-stage.visual-keypad-2 .product-detail { background:repeating-linear-gradient(90deg,#303c3a 0 10px,#8ea49a 11px 12px); border:2px solid #c5d5cd; border-radius:5px; box-shadow:inset 0 1px 3px #fff8,0 3px 7px #0008; }
+.product-stage.visual-keyboard-0 .product-detail { background:repeating-linear-gradient(90deg,#d9e1dc 0 8px,#a2b1aa 9px 10px); }
+.product-stage.visual-keyboard-1 .product-detail { background:repeating-linear-gradient(90deg,#e1e8e3 0 7px,#71877d 8px 9px); height:11px; }
+.product-stage.visual-keyboard-2 .product-detail { background:repeating-linear-gradient(90deg,#35413d 0 7px,#a8b9b0 8px 9px); height:13px; border:1px solid #d2e0d8; box-shadow:0 3px 8px #0008; }
+.product-stage.visual-hinge-0 .product-render { border-radius:12px 12px 8px 8px; }
+.product-stage.visual-hinge-1 .product-render { border-radius:15px 15px 10px 10px; box-shadow:0 26px 48px #0009,inset 0 2px 3px #fff9,0 0 0 2px #9fb6aa55; }
+.product-stage.visual-hinge-2 .product-render { border-radius:18px 18px 12px 12px; box-shadow:0 26px 48px #0009,inset 0 2px 3px #fff9,0 0 0 3px #c7d7d0aa; }
