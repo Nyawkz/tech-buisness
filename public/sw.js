@@ -83,6 +83,17 @@ self.addEventListener("message", (event) => {
   if (event.data?.type === "SKIP_WAITING") {
     self.skipWaiting();
   }
+  if (event.data?.type === "APPLY_UPDATE") {
+    event.waitUntil((async () => {
+      const pendingVersion = await readStoredVersion(PENDING_VERSION_KEY);
+      if (pendingVersion !== null) {
+        await writeStoredVersion(pendingVersion);
+        const meta = await caches.open(META_CACHE);
+        await meta.delete(PENDING_VERSION_KEY);
+      }
+      event.source?.postMessage({ type: "APP_UPDATE_APPLIED" });
+    })());
+  }
 });
 
 self.addEventListener("fetch", (event) => {
