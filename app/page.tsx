@@ -220,7 +220,8 @@ export default function Home() {
           </section>
         </div>
       </>}
-              <section className="panel hiring-panel"><div className="panel-head"><div><h2 className="panel-title">Подбор команды</h2><div className="panel-sub">Не просто найм — знакомство с будущим коллегой</div></div><span className="tag">{employees.length} В КОМАНДЕ</span></div>
+      {tab==="company"&&<div className="section-grid">
+        <section className="panel hiring-panel"><div className="panel-head"><div><h2 className="panel-title">Подбор команды</h2><div className="panel-sub">Не просто найм — знакомство с будущим коллегой</div></div><span className="tag">{employees.length} В КОМАНДЕ</span></div>
           <div className="hiring-intro"><div className="hiring-orbit"><Users size={27}/><span/></div><div><div className="item-title">Открытая вакансия</div><div className="item-sub">Выбери направление, затем проведи короткое собеседование.</div></div></div>
           <label className="field-label">Должность</label><select className="select-input" value={newRole} onChange={e=>setNewRole(e.target.value)}><option>Инженер-разработчик</option><option>Учёный-исследователь</option><option>Маркетолог</option><option>Специалист производства</option></select>
           <div className="mini-kpi"><span>Ориентир по зарплате</span><b>{money(Math.round(({ "Инженер-разработчик":1250,"Учёный-исследователь":1550,"Маркетолог":1050,"Специалист производства":900 } as Record<string,number>)[newRole]*1.15))}/мес.</b></div>
