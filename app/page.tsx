@@ -31,12 +31,14 @@ const productComponents: Record<DeviceId, typeof componentOptions> = {
   mp3: [
     { id: "flash", name: "Флеш-память", options: [{name:"16 MB NAND",cost:38},{name:"32 MB NAND",cost:58},{name:"64 MB NAND",cost:98}] },
     { id: "display", name: "Дисплей", options: [{name:"Монохромный LCD",cost:18},{name:"Улучшенный LCD",cost:32},{name:"Графический LCD",cost:54}] },
+    { id: "displaySize", name: "Диагональ экрана", options: [{name:"1,5 дюйма",cost:0},{name:"1,8 дюйма",cost:8},{name:"2,0 дюйма",cost:16}] },
     { id: "audio", name: "Аудиотракт", options: [{name:"Базовый DAC",cost:14},{name:"Стерео DAC",cost:28},{name:"Hi-Fi DAC",cost:48}] },
     { id: "battery", name: "Питание", options: [{name:"2 часа работы",cost:12},{name:"5 часов работы",cost:21},{name:"8 часов работы",cost:34}] },
     { id: "body", name: "Корпус", options: [{name:"ABS пластик",cost:16},{name:"Усиленный пластик",cost:29},{name:"Алюминиевая вставка",cost:47}] },
   ],
   feature: [
     { id: "screen", name: "Экран", options: [{name:"Монохромный 2 строки",cost:22},{name:"Монохромный графический",cost:38},{name:"Цветной STN",cost:88}] },
+    { id: "screenSize", name: "Диагональ экрана", options: [{name:"1,5 дюйма",cost:0},{name:"1,8 дюйма",cost:10},{name:"2,0 дюйма",cost:22}] },
     { id: "keypad", name: "Клавиатура", options: [{name:"Резиновая клавиатура",cost:12},{name:"Мембранная с подсветкой",cost:25},{name:"Раздельные клавиши",cost:39}] },
     { id: "radio", name: "Радиомодуль", options: [{name:"GSM 900",cost:72},{name:"GSM 900/1800",cost:112},{name:"GSM dual-band улучшенный",cost:158}] },
     { id: "battery", name: "Аккумулятор", options: [{name:"NiMH базовый",cost:18},{name:"Li-ion стандартный",cost:31},{name:"Li-ion увеличенный",cost:49}] },
@@ -44,6 +46,7 @@ const productComponents: Record<DeviceId, typeof componentOptions> = {
   ],
   fold: [
     { id: "display", name: "Внутренний дисплей", options: [{name:"Монохромный LCD",cost:34},{name:"Графический LCD",cost:62},{name:"Цветной STN",cost:118}] },
+    { id: "displaySize", name: "Диагональ экрана", options: [{name:"2,0 дюйма",cost:0},{name:"2,2 дюйма",cost:14},{name:"2,4 дюйма",cost:28}] },
     { id: "hinge", name: "Шарнир", options: [{name:"Пластиковый механизм",cost:28},{name:"Усиленный шарнир",cost:54},{name:"Металлический прецизионный",cost:92}] },
     { id: "radio", name: "Радиомодуль", options: [{name:"GSM 900",cost:76},{name:"GSM 900/1800",cost:118},{name:"Dual-band с улучшенной антенной",cost:166}] },
     { id: "battery", name: "Аккумулятор", options: [{name:"NiMH компактный",cost:20},{name:"Li-ion стандартный",cost:34},{name:"Li-ion повышенной ёмкости",cost:53}] },
@@ -72,6 +75,7 @@ export default function Home() {
   const [designName, setDesignName] = useState("Домашний ПК");
   const [selected, setSelected] = useState<Record<string, number>>({cpu:1,screen:1,battery:1,camera:1,memory:1});
   const [price, setPrice] = useState(999);
+  const [launchedProducts, setLaunchedProducts] = useState<string[]>([]);
   const [startedResearch, setStartedResearch] = useState<string[]>([]);
   const [researchProgress, setResearchProgress] = useState<Record<string, number>>({});
   const [notice, setNotice] = useState("");
@@ -267,9 +271,29 @@ export default function Home() {
           </section>
           <section className="studio-economics panel"><div className="panel-head"><div><h2 className="panel-title">Экономика концепта</h2><div className="panel-sub">Предварительная калькуляция на единицу</div></div><Wallet size={17}/></div>
             <div className="cost-total"><span>Себестоимость</span><strong>{money(cost)}</strong></div><div className="cost-breakdown"><div><span>Компоненты</span><b>{money(cost-24)}</b></div><div><span>Сборка и прочие расходы</span><b>$24</b></div></div>
-            <label className="field-label">Планируемая цена продажи</label><div className="price-readout"><span>Розничная цена</span><strong>{money(Math.max(price,Math.ceil(cost*1.05)))}</strong></div><input className="range" type="range" min={Math.ceil(cost*1.05)} max={Math.max(1500,cost*4)} step="5" value={Math.max(price,Math.ceil(cost*1.05))} onChange={e=>setPrice(Number(e.target.value))}/>
-            <div className="economics-metrics"><div><span>Валовая маржа</span><b>{Math.round((1-cost/Math.max(price,cost))*100)}%</b></div><div><span>Прибыль с единицы</span><b>{money(Math.max(0,price-cost))}</b></div></div>
-            <button className="primary-btn save-concept" onClick={()=>setNotice(`Концепция «${designName}» сохранена. Тип: ${deviceCatalog.find(d=>d.id===activeDevice)?.title}; предварительная себестоимость: ${money(cost)}.`)}>Сохранить концепцию <ArrowRight size={15}/></button><p className="empty-note">Это концепт, а не готовый продукт. Для прототипа потребуются исследования, специалисты, поставщики и производственное оборудование.</p>
+            <label className="field-label">Цена продажи за единицу</label>
+            <div className="price-readout"><span>Укажи цену вручную</span><strong>{money(price)}</strong></div>
+            <input className="text-input" type="number" min="1" step="1" value={price} onChange={e=>setPrice(Math.max(1,Number(e.target.value)||1))} aria-label="Цена продажи"/>
+            <input className="range" type="range" min={Math.max(1,Math.floor(cost))} max={Math.max(1500,cost*4)} step="5" value={Math.min(Math.max(price,Math.max(1,Math.floor(cost))),Math.max(1500,cost*4))} onChange={e=>setPrice(Number(e.target.value))}/>
+            <div className="economics-metrics"><div><span>Валовая маржа</span><b>{Math.round(((price-cost)/Math.max(price,1))*100)}%</b></div><div><span>Прибыль с единицы</span><b>{money(price-cost)}</b></div></div>
+            <div className="cost-breakdown">
+              <div><span>Себестоимость</span><b>{money(cost)}</b></div>
+              <div><span>Выручка с единицы</span><b>{money(price)}</b></div>
+              <div><span>Маржинальность</span><b>{Math.round(((price-cost)/Math.max(price,1))*100)}%</b></div>
+            </div>
+            <div className="panel-sub" style={{marginTop:16,marginBottom:8}}>Шкала ценообразования · целевая валовая маржа</div>
+            <div className="cost-breakdown">
+              {[
+                {name:"Бюджет",range:"0–20%",margin:0.20},
+                {name:"Нормально",range:"20–40%",margin:0.40},
+                {name:"Премиум",range:"60%+",margin:0.60}
+              ].map(tier=><div key={tier.name}><span>{tier.name} · {tier.range}</span><b>{money(Math.ceil(cost/(1-tier.margin)))}</b></div>)}
+            </div>
+            <p className="empty-note">Цены справа — минимальная цена для верхней границы указанной маржи. При марже 40–60% продукт находится между стандартным и премиальным сегментами.</p>
+            <button className="primary-btn save-concept" onClick={()=>setNotice(`Концепция «${designName}» сохранена. Тип: ${deviceCatalog.find(d=>d.id===activeDevice)?.title}; себестоимость: ${money(cost)}; цена: ${money(price)}; валовая маржа: ${Math.round(((price-cost)/Math.max(price,1))*100)}%.`)}>Сохранить концепцию <ArrowRight size={15}/></button>
+            <button className="primary-btn save-concept" style={{marginTop:8,background:launchedProducts.includes(activeDevice)?"#365347":undefined}} onClick={()=>{setLaunchedProducts(prev=>prev.includes(activeDevice)?prev:[...prev,activeDevice]);setNotice(`«${designName}» запущен в продажу по цене ${money(price)} за единицу. Валовая маржа: ${Math.round(((price-cost)/Math.max(price,1))*100)}%.`)}}>{launchedProducts.includes(activeDevice)?"Обновить цену в продаже":"Запустить в продажу"} <ArrowRight size={15}/></button>
+            {launchedProducts.includes(activeDevice)&&<p className="empty-note">Продукт отмечен как запущенный в продажу. Продажи и спрос пока не моделируются.</p>}
+            <p className="empty-note">Это концепт-калькулятор: для реального производства потребуются исследования, специалисты, поставщики и оборудование. Запуск фиксирует статус и цену, но пока не создаёт продажи.</p>
           </section>
         </div>
       </div>}
