@@ -28,10 +28,13 @@ function wedge(cx: number, cy: number, radius: number, start: number, end: numbe
   return `M ${cx} ${cy} L ${a.x} ${a.y} A ${radius} ${radius} 0 0 1 ${b.x} ${b.y} Z`;
 }
 
-export default function ResearchTree({ onNotice }: { onNotice: (message: string) => void }) {
+export default function ResearchTree({ onNotice, unlocked, onUnlockedChange }: {
+  onNotice: (message: string) => void;
+  unlocked: string[];
+  onUnlockedChange: (next: string[] | ((previous: string[]) => string[])) => void;
+}) {
   const [sector, setSector] = useState("devices");
   const [selected, setSelected] = useState<string | null>(null);
-  const [unlocked, setUnlocked] = useState<string[]>([]);
   const [researching, setResearching] = useState<string[]>([]);
   const currentSector = sectors.find(s => s.id === sector)!;
   const currentNode = nodes.find(n => n.id === selected);
@@ -78,7 +81,7 @@ export default function ResearchTree({ onNotice }: { onNotice: (message: string)
           <div className="node-detail-action">
             {isUnlocked ? <span className="tag">ИЗУЧЕНО</span> : <>
               <button className="primary-btn" disabled={!canResearch || researching.includes(currentNode.id)} onClick={() => { setResearching(p => [...p, currentNode.id]); onNotice(`Исследование «${currentNode.title}» запущено.`); }}>{!canResearch ? "Заблокировано" : researching.includes(currentNode.id) ? "Исследование начато" : "Изучить"}</button>
-              {researching.includes(currentNode.id) && <button className="secondary-btn" onClick={() => { setUnlocked(p => [...p, currentNode.id]); setResearching(p => p.filter(id => id !== currentNode.id)); onNotice(`Технология «${currentNode.title}» изучена и доступна.`); }}>Завершить демо-исследование</button>}
+              {researching.includes(currentNode.id) && <button className="secondary-btn" onClick={() => { onUnlockedChange(p => [...p, currentNode.id]); setResearching(p => p.filter(id => id !== currentNode.id)); onNotice(`Технология «${currentNode.title}» изучена и доступна в конструкторе устройств, если это новый класс продукта.`); }}>Завершить демо-исследование</button>}
             </>}
           </div>
         </div>}
