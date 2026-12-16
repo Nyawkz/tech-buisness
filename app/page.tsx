@@ -48,19 +48,22 @@ export default function Home() {
     const onControllerChange = () => {
       if (applyUpdateRequested) window.location.reload();
     };
+    const onOnline = () => navigator.serviceWorker.controller?.postMessage({ type: "CHECK_FOR_UPDATE" });
     navigator.serviceWorker.addEventListener("message", onMessage);
     navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
+    window.addEventListener("online", onOnline);
     navigator.serviceWorker.register(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/sw.js`, {
       scope: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/`,
     }).then((registration) => {
       const worker = registration.active ?? registration.waiting ?? registration.installing;
       worker?.postMessage({ type: "CHECK_FOR_UPDATE" });
-      window.addEventListener("online", () => worker?.postMessage({ type: "CHECK_FOR_UPDATE" }));
+
     }).catch(() => undefined);
     return () => {
       mounted = false;
       navigator.serviceWorker.removeEventListener("message", onMessage);
       navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
+      window.removeEventListener("online", onOnline);
     };
   }, [applyUpdateRequested]);
   function applyAvailableUpdate() {
@@ -143,7 +146,7 @@ export default function Home() {
     </aside>
     <main className="main">
       <header className="topbar"><div><div className="eyebrow">Корпоративный центр / {company}</div><h1 className="page-title">{activeTab}</h1></div><div className="top-meta"><div className="pill"><Clock3 size={12} style={{verticalAlign:"middle",marginRight:6}}/>{date.toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit",year:"numeric"})}</div><div className="pill">{money(cash)}</div><button className="secondary-btn" onClick={advanceMonth}>Закрыть месяц +1</button><div className="avatar">{company.slice(0,1).toUpperCase()}</div></div></header>
-      {updateAvailable && <div className="update-banner" role="status"><div><strong>Доступна новая версия</strong><span>Обновление готово. Прогресс игры сохранится в текущей сессии.</span></div><button className="primary-btn" onClick={applyAvailableUpdate}>Обновить</button></div>}
+      {updateAvailable && <div className="update-banner" role="status"><div><strong>Доступна новая версия</strong><span>Обновление готово. Приложение перезапустится после установки.</span></div><button className="primary-btn" onClick={applyAvailableUpdate}>Обновить</button></div>}
       {notice&&<div className="pill" style={{marginBottom:14,borderColor:"#386c59",color:"#a9e8cf"}} role="status">{notice}<button aria-label="Закрыть уведомление" onClick={()=>setNotice("")} style={{marginLeft:12,color:"#a9e8cf",background:"none",border:0}}>×</button></div>}
       {tab==="overview"&&<>
         <div className="stats-grid">
