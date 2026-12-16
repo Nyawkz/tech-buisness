@@ -85,3 +85,112 @@
 .garage-scene{background:linear-gradient(180deg,#313943 0%,#252c33 62%,#75604b 62%,#4c4035 100%)}
 .garage-scene .window{background:repeating-linear-gradient(0deg,#47515a 0 11px,#333c45 12px 15px);border-color:#5a6268;box-shadow:inset 0 0 28px #0008}
 .garage-scene .shelf{background:linear-gradient(180deg,#665440 0 14%,#30383a 14% 100%);border-color:#8a745a}
+
+
+/* Core product standard: fixed app viewport, compact navigation and consistent update prompt */
+html, body {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+body { position: fixed; inset: 0; }
+button, input, select { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.app-shell { width: 100%; height: 100dvh; min-height: 0; overflow: hidden; }
+.sidebar { height: 100dvh; min-height: 0; overflow: hidden; }
+.main { height: 100dvh; min-height: 0; overflow: hidden; }
+.section-grid {
+  max-height: calc(100dvh - 112px);
+  min-height: 0;
+  overflow: hidden;
+  grid-auto-rows: minmax(0, 1fr);
+}
+.section-grid > .panel { min-height: 0; overflow: hidden; }
+.office-panel { overflow: hidden; }
+.update-banner {
+  position: relative;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid #47745f;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #193329, #17241f);
+  color: #e6f4ec;
+}
+.update-banner > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.update-banner strong { font-size: 12px; }
+.update-banner span { color: #a9c7b8; font-size: 10px; }
+.update-banner .primary-btn { flex-shrink: 0; }
+.nav-button, .primary-btn, .secondary-btn {
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+}
+.nav-button:active, .primary-btn:active, .secondary-btn:active { transform: translateY(1px); }
+@media (max-width: 650px) {
+  .app-shell { display: flex; flex-direction: column; }
+  .sidebar { flex: 0 0 auto; width: 100%; height: 108px; padding: 9px 10px 7px; }
+  .brand { padding: 0 6px 8px; }
+  .brand-mark { width: 27px; height: 27px; border-radius: 8px; font-size: 14px; }
+  .brand-name { font-size: 12px; }
+  .brand-sub { font-size: 8px; }
+  .nav-label, .sidebar-bottom { display: none; }
+  .nav-wrap {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    overflow: hidden;
+  }
+  .nav-button {
+    width: 100%;
+    min-width: 0;
+    min-height: 34px;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 3px;
+    margin: 0;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+  .nav-button svg { width: 13px; height: 13px; flex: 0 0 auto; }
+  .main { flex: 1 1 auto; width: 100%; height: calc(100dvh - 108px); padding: 12px 12px 10px; }
+  .topbar { gap: 8px; margin-bottom: 12px; align-items: center; }
+  .page-title { font-size: 19px; }
+  .top-meta { gap: 5px; flex-wrap: nowrap; }
+  .top-meta .pill { padding: 6px 7px; font-size: 9px; white-space: nowrap; }
+  .top-meta .secondary-btn { padding: 7px 8px; font-size: 9px; white-space: nowrap; }
+  .avatar { width: 27px; height: 27px; flex: 0 0 auto; }
+  .stats-grid { gap: 7px; margin-bottom: 9px; }
+  .stat-card { padding: 10px; min-width: 0; }
+  .stat-value { font-size: 17px; margin: 5px 0 2px; }
+  .stat-label, .stat-foot { font-size: 9px; }
+  .dashboard-grid { display: block; }
+  .dashboard-grid > .panel:not(.office-panel) { display: none; }
+  .office-panel { left: 0; top: 108px; right: 0; bottom: 0; padding: 12px; }
+  .office-panel .office-viewport { height: calc(100dvh - 220px); min-height: 0; }
+  .office-panel .office-viewport .office-scene { width: 900px; height: 560px; }
+  .section-grid { max-height: calc(100dvh - 132px); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .section-grid > .panel { padding: 10px; }
+  .section-grid .panel-title { font-size: 11px; }
+  .section-grid .panel-sub, .section-grid .item-sub, .section-grid .empty-note { font-size: 9px; }
+  .section-grid .field-label { margin: 8px 0 5px; font-size: 9px; }
+  .section-grid .select-input, .section-grid .text-input { padding: 8px; font-size: 10px; }
+  .section-grid .employee-row { gap: 5px; padding: 7px 0; }
+  .section-grid .secondary-btn, .section-grid .primary-btn { padding: 7px 8px; font-size: 9px; }
+  .update-banner { padding: 9px; gap: 8px; }
+  .update-banner strong { font-size: 10px; }
+  .update-banner span { font-size: 9px; }
+}
+@media (max-height: 720px) and (min-width: 651px) {
+  .main { padding-top: 16px; padding-bottom: 12px; }
+  .topbar { margin-bottom: 14px; }
+  .stat-card { padding: 11px 13px; }
+  .office-panel { padding-top: 14px; }
+}
