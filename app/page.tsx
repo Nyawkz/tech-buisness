@@ -17,6 +17,8 @@ const componentOptions = [
   { id: "battery", name: "Оперативная память", options: [{name:"32 MB SDRAM",cost:42},{name:"64 MB SDRAM",cost:82},{name:"128 MB SDRAM",cost:175}] },
   { id: "camera", name: "Накопитель HDD", options: [{name:"4.3 GB IDE",cost:95},{name:"8.4 GB IDE",cost:145},{name:"13 GB IDE",cost:215}] },
   { id: "memory", name: "Видеокарта", options: [{name:"8 MB SGRAM",cost:95},{name:"16 MB SDRAM",cost:165},{name:"32 MB SDRAM",cost:285}] },
+  { id: "keyboard", name: "Клавиатура", options: [{name:"Стандартная мембранная",cost:24},{name:"Эргономичная с подставкой",cost:38},{name:"Механическая",cost:79}] },
+  { id: "shell", name: "Материал корпуса", options: [{name:"Окрашенная сталь",cost:32},{name:"Текстурированный ABS",cost:48},{name:"Алюминиевая панель",cost:96}] },
 ];
 const deviceCatalog: { id: DeviceId; title: string; subtitle: string; era: string; icon: "pc" | "mp3" | "phone" | "fold" }[] = [
   { id: "pc", title: "Персональный компьютер", subtitle: "Рабочая станция", era: "1999", icon: "pc" },
@@ -120,6 +122,7 @@ export default function Home() {
   const activeComponents = productComponents[activeDevice];
   const availableDevices = deviceCatalog.filter(device => device.id === "pc" || unlockedTech.includes(device.id));
   const cost = useMemo(() => activeComponents.reduce((sum, component) => sum + component.options[selected[`${activeDevice}-${component.id}`] ?? 0].cost, 0) + 24, [activeComponents, activeDevice, selected]);
+  const visualClasses = activeComponents.map(component => `visual-${component.id}-${selected[`${activeDevice}-${component.id}`] ?? 0}`).join(" ");
   const activeTab = ({overview:"Обзор",company:"Компания",design:"Дизайн",research:"Древо изучения"} as const)[tab];
 
   function startInterview() {
@@ -184,7 +187,7 @@ export default function Home() {
     else setResearchProgress(p=>({...p,[id]:Math.min(100,(p[id]??0)+10)}));
     setNotice(startedResearch.includes(id)?"Исследование продвинулось на 10%.":"Исследование добавлено в план.");
   }
-  if(!company) return <main className="onboard"><div className="onboard-card"><div className="onboard-mark">T</div><div className="eyebrow">TECH BUSINESS SIMULATOR</div><h1>Построй свою<br/>технологическую империю.</h1><p>Начни с малого. Создавай устройства, собирай команду, изучай технологии и меняй рынок. История компании начинается с её имени.</p><label className="field-label" htmlFor="company">Название компании</label><input id="company" className="text-input" placeholder="Например, Nova Technologies" value={companyInput} onChange={e=>setCompanyInput(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&companyInput.trim())setCompany(companyInput.trim())}}/><button className="primary-btn" onClick={()=>companyInput.trim()&&setCompany(companyInput.trim())}>Создать компанию <ChevronRight size={15} style={{verticalAlign:"middle",marginLeft:5}}/></button><div className="muted" style={{fontSize:10,marginTop:16}}>01.01.1999 · Стартовый капитал $100,000 · Гараж · Без сотрудников</div></div></main>;
+  if(!company) return <main className="onboard"><div className="onboard-card">{updateAvailable && <div className="update-banner onboarding-update" role="status"><div><strong>Доступна новая версия</strong><span>Обновление готово. Приложение перезапустится после установки.</span></div><button className="primary-btn" onClick={applyAvailableUpdate}>Обновить</button></div>}<div className="onboard-mark">T</div><div className="eyebrow">TECH BUSINESS SIMULATOR</div><h1>Построй свою<br/>технологическую империю.</h1><p>Начни с малого. Создавай устройства, собирай команду, изучай технологии и меняй рынок. История компании начинается с её имени.</p><label className="field-label" htmlFor="company">Название компании</label><input id="company" className="text-input" placeholder="Например, Nova Technologies" value={companyInput} onChange={e=>setCompanyInput(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&companyInput.trim())setCompany(companyInput.trim())}}/><button className="primary-btn" onClick={()=>companyInput.trim()&&setCompany(companyInput.trim())}>Создать компанию <ChevronRight size={15} style={{verticalAlign:"middle",marginLeft:5}}/></button><div className="muted" style={{fontSize:10,marginTop:16}}>01.01.1999 · Стартовый капитал $100,000 · Гараж · Без сотрудников</div></div></main>;
 
   return <div className="app-shell">
     <aside className="sidebar">
@@ -199,7 +202,6 @@ export default function Home() {
     </aside>
     <main className="main">
       <header className="topbar"><div><div className="eyebrow">Корпоративный центр / {company}</div><h1 className="page-title">{activeTab}</h1></div><div className="top-meta"><div className="pill"><Clock3 size={12} style={{verticalAlign:"middle",marginRight:6}}/>{date.toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit",year:"numeric"})}</div><div className="pill">{money(cash)}</div><button className="secondary-btn" onClick={advanceMonth}>Закрыть месяц +1</button><div className="avatar">{company.slice(0,1).toUpperCase()}</div></div></header>
-      {updateAvailable && <div className="update-banner" role="status"><div><strong>Доступна новая версия</strong><span>Обновление готово. Приложение перезапустится после установки.</span></div><button className="primary-btn" onClick={applyAvailableUpdate}>Обновить</button></div>}
       {notice&&<div className="pill" style={{marginBottom:14,borderColor:"#386c59",color:"#a9e8cf"}} role="status">{notice}<button aria-label="Закрыть уведомление" onClick={()=>setNotice("")} style={{marginLeft:12,color:"#a9e8cf",background:"none",border:0}}>×</button></div>}
       {tab==="overview"&&<>
         <div className="stats-grid">
@@ -243,7 +245,7 @@ export default function Home() {
         <div className="studio-grid">
           <section className="studio-preview panel">
             <div className="panel-head"><div><h2 className="panel-title">Визуальный прототип</h2><div className="panel-sub">Предпросмотр меняется вместе с конфигурацией</div></div><span className="tag">{deviceCatalog.find(d=>d.id===activeDevice)?.era} · CONCEPT</span></div>
-            <div className={`product-stage product-${activeDevice}`}><div className="stage-glow"/><div className="product-render"><div className="product-highlight"/><div className="product-screen"><span>{activeDevice==="pc"?"TECH / 99":activeDevice==="mp3"?"PLAY":activeDevice==="feature"?"TEL":"NOVA"}</span><i/></div><div className="product-detail"/></div><div className="stage-caption"><span>CONCEPT SERIES 01</span><b>{designName || "Без названия"}</b></div></div>
+            <div className={`product-stage product-${activeDevice} ${visualClasses}`}><div className="stage-glow"/><div className="product-render"><div className="product-highlight"/><div className="product-screen"><span>{company.toUpperCase()}</span><i/></div><div className="product-detail"/></div><div className="stage-caption"><span>CONCEPT SERIES 01</span><b>{designName || "Без названия"}</b></div></div>
             <label className="field-label">Название устройства</label><input className="text-input" value={designName} onChange={e=>setDesignName(e.target.value)} maxLength={36}/>
             <div className="preview-specs"><div><span>Класс</span><b>{deviceCatalog.find(d=>d.id===activeDevice)?.title}</b></div><div><span>Компонентов</span><b>{activeComponents.length}</b></div><div><span>Поколение</span><b>1999</b></div></div>
           </section>
