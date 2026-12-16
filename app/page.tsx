@@ -44,7 +44,7 @@ export default function Home() {
     let mounted = true;
     const onMessage = (event: MessageEvent) => {
       if (event.data?.type === "APP_UPDATE_AVAILABLE" && mounted) setUpdateAvailable(true);
-      if (event.data?.type === "APP_UPDATE_APPLIED" && applyUpdateRequested) window.location.reload();
+      if (event.data?.type === "APP_UPDATE_APPLIED") window.location.reload();
     };
     const onControllerChange = () => {
       if (applyUpdateRequested) window.location.reload();
